@@ -1,0 +1,469 @@
+@startuml
+' Live MySQL 8.0.46 application schema. Infrastructure tables omitted from diagram.
+hide circle
+skinparam linetype ortho
+entity "appeals" as appeals {
+  id : bigint unsigned <<PK>>
+  request_id : bigint unsigned <<FK>>
+  submitted_by : bigint unsigned <<FK>>
+  reason : text
+  status : varchar(40)
+  reviewed_by : bigint unsigned <<FK>> [nullable]
+  reviewing_role_id : bigint unsigned <<FK>> [nullable]
+  resolution : text [nullable]
+  submitted_at : datetime(6)
+  resolved_at : datetime(6) [nullable]
+}
+entity "approval_action_documents" as approval_action_documents {
+  id : bigint unsigned <<PK>>
+  approval_action_id : bigint unsigned <<FK>>
+  document_version_id : bigint unsigned <<FK>>
+  signature_version_id : bigint unsigned <<FK>> [nullable]
+  signer_user_id : bigint unsigned <<FK>>
+  document_sha256 : char(64)
+  signer_name_snapshot : varchar(255)
+  signer_role_snapshot : varchar(100)
+  signed_at : datetime(6)
+}
+entity "approval_actions" as approval_actions {
+  id : bigint unsigned <<PK>>
+  request_id : bigint unsigned <<FK>>
+  actor_id : bigint unsigned <<FK>>
+  action_type : varchar(50)
+  stage_key : varchar(100)
+  workflow_round : int unsigned
+  revision_number : int unsigned
+  consent_text_version : varchar(100)
+  consent_snapshot : text
+  reauthenticated_at : datetime(6)
+  confirmed_at : datetime(6)
+  idempotency_key : varchar(128) [nullable]
+  request_lock_version : bigint unsigned
+  outcome : varchar(40)
+}
+entity "attachments" as attachments {
+  id : bigint unsigned <<PK>>
+  document_version_id : bigint unsigned <<FK>> [nullable]
+  uploaded_by : bigint unsigned <<FK>>
+  disk : varchar(50)
+  path : varchar(500)
+  original_name : varchar(255)
+  detected_mime : varchar(100)
+  byte_size : bigint unsigned
+  sha256 : char(64)
+  created_at : datetime(6)
+}
+entity "audit_events" as audit_events {
+  id : bigint unsigned <<PK>>
+  actor_id : bigint unsigned <<FK>> [nullable]
+  actor_role_snapshot : varchar(100) [nullable]
+  actor_department_snapshot : varchar(150) [nullable]
+  action : varchar(100)
+  auditable_type : varchar(100) [nullable]
+  auditable_id : bigint unsigned [nullable]
+  outcome : varchar(30)
+  details : json [nullable]
+  correlation_id : char(36) [nullable]
+  occurred_at : datetime(6)
+}
+entity "departments" as departments {
+  id : bigint unsigned <<PK>>
+  name : varchar(150)
+  code : varchar(50)
+  active : tinyint(1)
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "document_versions" as document_versions {
+  id : bigint unsigned <<PK>>
+  document_id : bigint unsigned <<FK>>
+  version_number : int unsigned
+  content_snapshot : json [nullable]
+  storage_path : varchar(500) [nullable]
+  content_sha256 : char(64)
+  created_by : bigint unsigned <<FK>>
+  superseded_at : datetime(6) [nullable]
+  created_at : datetime(6)
+}
+entity "equipment_incidents" as equipment_incidents {
+  id : bigint unsigned <<PK>>
+  request_id : bigint unsigned <<FK>>
+  request_item_id : bigint unsigned <<FK>>
+  resource_id : bigint unsigned <<FK>>
+  movement_id : bigint unsigned <<FK>> [nullable]
+  reported_by : bigint unsigned <<FK>>
+  type : varchar(20)
+  quantity : int unsigned
+  details : text
+  occurred_at : datetime(6)
+}
+entity "equipment_movements" as equipment_movements {
+  id : bigint unsigned <<PK>>
+  request_item_id : bigint unsigned <<FK>>
+  resource_id : bigint unsigned <<FK>>
+  actor_id : bigint unsigned <<FK>>
+  type : varchar(20)
+  quantity : int unsigned
+  item_condition : varchar(30) [nullable]
+  remarks : text [nullable]
+  occurred_at : datetime(6)
+  idempotency_key : varchar(128) [nullable]
+}
+entity "idempotency_keys" as idempotency_keys {
+  id : bigint unsigned <<PK>>
+  actor_id : bigint unsigned <<FK>>
+  key : varchar(128)
+  action : varchar(100)
+  request_id : bigint unsigned <<FK>> [nullable]
+  request_hash : char(64)
+  response_snapshot : json [nullable]
+  created_at : datetime(6)
+  expires_at : datetime(6) [nullable]
+}
+entity "notifications" as notifications {
+  id : char(36) <<PK>>
+  type : varchar(255)
+  notifiable_type : varchar(255)
+  notifiable_id : bigint unsigned
+  data : json
+  read_at : datetime(6) [nullable]
+  request_id : bigint unsigned <<FK>> [nullable]
+  requester_decision_cycle_id : bigint unsigned <<FK>> [nullable]
+  delivery_channel : varchar(30)
+  delivery_status : varchar(30)
+  delivery_error : text [nullable]
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "offices" as offices {
+  id : bigint unsigned <<PK>>
+  name : varchar(150)
+  code : varchar(60)
+  manager_role_id : bigint unsigned <<FK>> [nullable]
+  active : tinyint(1)
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "personnel_assignments" as personnel_assignments {
+  id : bigint unsigned <<PK>>
+  department_id : bigint unsigned <<FK>>
+  role_id : bigint unsigned <<FK>>
+  user_id : bigint unsigned <<FK>>
+  assigned_by : bigint unsigned <<FK>>
+  active : tinyint(1)
+  starts_at : datetime(6)
+  ends_at : datetime(6) [nullable]
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "request_approvals" as request_approvals {
+  id : bigint unsigned <<PK>>
+  request_id : bigint unsigned <<FK>>
+  approval_action_id : bigint unsigned <<FK>>
+  stage_key : varchar(100)
+  workflow_round : int unsigned
+  revision_number : int unsigned
+  role_id : bigint unsigned <<FK>>
+  actor_id : bigint unsigned <<FK>>
+  decision : varchar(30)
+  remarks : text [nullable]
+  occurred_at : datetime(6)
+}
+entity "request_documents" as request_documents {
+  id : bigint unsigned <<PK,FK>>
+  request_id : bigint unsigned <<FK>>
+  kind : varchar(50)
+  title : varchar(255)
+  shared_group_key : varchar(100) [nullable]
+  current_version_id : bigint unsigned <<FK>> [nullable]
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "request_events" as request_events {
+  id : bigint unsigned <<PK>>
+  request_id : bigint unsigned <<FK>>
+  actor_id : bigint unsigned <<FK>> [nullable]
+  event_type : varchar(80)
+  from_status : varchar(40) [nullable]
+  to_status : varchar(40) [nullable]
+  details : json [nullable]
+  occurred_at : datetime(6)
+}
+entity "request_item_decisions" as request_item_decisions {
+  id : bigint unsigned <<PK>>
+  cycle_id : bigint unsigned <<FK>>
+  request_id : bigint unsigned <<FK>>
+  linked_request_id : bigint unsigned <<FK>>
+  request_item_id : bigint unsigned <<FK>>
+  approval_action_id : bigint unsigned <<FK>>
+  office_id : bigint unsigned <<FK>>
+  actor_id : bigint unsigned <<FK>>
+  role_id : bigint unsigned <<FK>>
+  stage_key : varchar(100)
+  workflow_round : int unsigned
+  revision_number : int unsigned
+  decision : varchar(20)
+  reason : text [nullable]
+  decided_at : datetime(6)
+  created_at : datetime(6)
+}
+entity "request_items" as request_items {
+  id : bigint unsigned <<PK,FK>>
+  request_id : bigint unsigned <<FK>>
+  resource_id : bigint unsigned <<FK>>
+  requested_quantity : int unsigned
+  released_quantity : int unsigned
+  returned_quantity : int unsigned
+  lost_quantity : int unsigned
+  latest_condition : varchar(30) [nullable]
+  fulfillment_status : varchar(20)
+  excluded_at : datetime(6) [nullable]
+  excluded_by_item_decision_id : bigint unsigned <<FK>> [nullable]
+  exclusion_decision : varchar(20) <<FK>> [nullable]
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "requester_decision_cycles" as requester_decision_cycles {
+  id : bigint unsigned <<PK>>
+  request_id : bigint unsigned <<FK>>
+  linked_request_id : bigint unsigned <<FK>>
+  stage_key : varchar(100)
+  workflow_round : int unsigned
+  revision_number : int unsigned
+  status : varchar(30)
+  unresolved_request_id : bigint unsigned [nullable]
+  opened_at : datetime(6)
+  completed_at : datetime(6) [nullable]
+  awaiting_at : datetime(6) [nullable]
+  notified_at : datetime(6) [nullable]
+  resolved_at : datetime(6) [nullable]
+  terminated_at : datetime(6) [nullable]
+  termination_reason : text [nullable]
+  terminated_by_action_id : bigint unsigned <<FK>> [nullable]
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "requester_decision_document_versions" as requester_decision_document_versions {
+  id : bigint unsigned <<PK>>
+  requester_decision_id : bigint unsigned <<FK>>
+  document_version_id : bigint unsigned <<FK>>
+  document_kind : varchar(50)
+}
+entity "requester_decisions" as requester_decisions {
+  id : bigint unsigned <<PK>>
+  cycle_id : bigint unsigned <<FK>>
+  request_id : bigint unsigned <<FK>>
+  requester_id : bigint unsigned <<FK>>
+  decision : varchar(20)
+  from_workflow_round : int unsigned
+  from_revision_number : int unsigned
+  to_workflow_round : int unsigned [nullable]
+  to_revision_number : int unsigned [nullable]
+  request_lock_version : bigint unsigned
+  idempotency_key : varchar(128)
+  confirmation_text_version : varchar(100)
+  confirmation_snapshot : text
+  reauthenticated_at : datetime(6)
+  decided_at : datetime(6)
+  created_at : datetime(6)
+}
+entity "requests" as requests {
+  id : bigint unsigned <<PK>>
+  public_reference : varchar(100)
+  type : varchar(20)
+  requester_id : bigint unsigned <<FK>>
+  department_id : bigint unsigned <<FK>>
+  facility_resource_id : bigint unsigned <<FK>> [nullable]
+  parent_request_id : bigint unsigned <<FK>> [nullable]
+  title : varchar(255) [nullable]
+  classification : varchar(30) [nullable]
+  purpose : text [nullable]
+  location : varchar(255) [nullable]
+  starts_at : datetime(6) [nullable]
+  ends_at : datetime(6) [nullable]
+  applied_on : date
+  status : varchar(40)
+  requester_name_snapshot : varchar(255)
+  requester_role_snapshot : varchar(100)
+  department_snapshot : varchar(150)
+  rejection_reason : text [nullable]
+  revision_reason : text [nullable]
+  cancellation_reason : text [nullable]
+  revocation_reason : text [nullable]
+  optimistic_version : bigint unsigned
+  revision_number : int unsigned
+  workflow_round : int unsigned
+  submitted_at : datetime(6) [nullable]
+  cancelled_at : datetime(6) [nullable]
+  expired_at : datetime(6) [nullable]
+  completed_at : datetime(6) [nullable]
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "resource_code_sequences" as resource_code_sequences {
+  id : bigint unsigned <<PK>>
+  office_id : bigint unsigned <<FK>>
+  kind : varchar(20)
+  last_number : bigint unsigned
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "resource_unavailability" as resource_unavailability {
+  id : bigint unsigned <<PK>>
+  resource_id : bigint unsigned <<FK>>
+  quantity : int unsigned
+  starts_at : datetime(6)
+  ends_at : datetime(6)
+  reason : varchar(500)
+  created_by : bigint unsigned <<FK>>
+  active : tinyint(1)
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "resources" as resources {
+  id : bigint unsigned <<PK>>
+  office_id : bigint unsigned <<FK>>
+  kind : varchar(20)
+  name : varchar(255)
+  code : varchar(80)
+  category : varchar(150) [nullable]
+  total_quantity : int unsigned
+  unavailable_quantity : int unsigned
+  capacity : int unsigned [nullable]
+  active : tinyint(1)
+  description : text [nullable]
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "roles" as roles {
+  id : bigint unsigned <<PK>>
+  name : varchar(100)
+  code : varchar(60)
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "schedule_blocks" as schedule_blocks {
+  id : bigint unsigned <<PK>>
+  resource_id : bigint unsigned <<FK>>
+  kind : varchar(30)
+  starts_at : datetime(6)
+  ends_at : datetime(6)
+  title : varchar(255)
+  reason : text
+  created_by : bigint unsigned <<FK>>
+  active : tinyint(1)
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "settings" as settings {
+  id : bigint unsigned <<PK>>
+  user_id : bigint unsigned <<FK>> [nullable]
+  scope : varchar(30)
+  owner_key : varchar(100)
+  key : varchar(120)
+  value : json
+  updated_by : bigint unsigned <<FK>> [nullable]
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+entity "signature_versions" as signature_versions {
+  id : bigint unsigned <<PK>>
+  user_id : bigint unsigned <<FK>>
+  attachment_id : bigint unsigned <<FK>> [nullable]
+  version_number : int unsigned
+  sha256 : char(64)
+  active : tinyint(1)
+  uploaded_at : datetime(6)
+  superseded_at : datetime(6) [nullable]
+}
+entity "users" as users {
+  id : bigint unsigned <<PK>>
+  name : varchar(255)
+  email : varchar(255)
+  email_verified_at : datetime(6) [nullable]
+  password : varchar(255)
+  role_id : bigint unsigned <<FK>>
+  department_id : bigint unsigned <<FK>> [nullable]
+  office_id : bigint unsigned <<FK>> [nullable]
+  active : tinyint(1)
+  remember_token : varchar(100) [nullable]
+  created_at : timestamp(6) [nullable]
+  updated_at : timestamp(6) [nullable]
+}
+requests "1" -- "0..*" appeals : request_id
+users "0..1" -- "0..*" appeals : reviewed_by
+roles "0..1" -- "0..*" appeals : reviewing_role_id
+users "1" -- "0..*" appeals : submitted_by
+approval_actions "1" -- "0..*" approval_action_documents : approval_action_id
+document_versions "1" -- "0..*" approval_action_documents : document_version_id
+signature_versions "0..1" -- "0..*" approval_action_documents : signature_version_id
+users "1" -- "0..*" approval_action_documents : signer_user_id
+users "1" -- "0..*" approval_actions : actor_id
+requests "1" -- "0..*" approval_actions : request_id
+document_versions "0..1" -- "0..*" attachments : document_version_id
+users "1" -- "0..*" attachments : uploaded_by
+users "0..1" -- "0..*" audit_events : actor_id
+users "1" -- "0..*" document_versions : created_by
+request_documents "1" -- "0..*" document_versions : document_id
+equipment_movements "0..1" -- "0..*" equipment_incidents : movement_id
+users "1" -- "0..*" equipment_incidents : reported_by
+requests "1" -- "0..*" equipment_incidents : request_id
+request_items "1" -- "0..*" equipment_incidents : request_item_id
+resources "1" -- "0..*" equipment_incidents : resource_id
+users "1" -- "0..*" equipment_movements : actor_id
+request_items "1" -- "0..*" equipment_movements : request_item_id
+resources "1" -- "0..*" equipment_movements : resource_id
+users "1" -- "0..*" idempotency_keys : actor_id
+requests "0..1" -- "0..*" idempotency_keys : request_id
+requests "0..1" -- "0..*" notifications : request_id
+requester_decision_cycles "0..1" -- "0..1" notifications : requester_decision_cycle_id
+roles "0..1" -- "0..*" offices : manager_role_id
+users "1" -- "0..*" personnel_assignments : assigned_by
+departments "1" -- "0..*" personnel_assignments : department_id
+roles "1" -- "0..*" personnel_assignments : role_id
+users "1" -- "0..*" personnel_assignments : user_id
+users "1" -- "0..*" request_approvals : actor_id
+approval_actions "1" -- "0..*" request_approvals : approval_action_id
+requests "1" -- "0..*" request_approvals : request_id
+roles "1" -- "0..*" request_approvals : role_id
+document_versions "0..1" -- "0..1" request_documents : current_version_id, id
+requests "1" -- "0..*" request_documents : request_id
+users "0..1" -- "0..*" request_events : actor_id
+requests "1" -- "0..*" request_events : request_id
+users "1" -- "0..*" request_item_decisions : actor_id
+approval_actions "1" -- "0..*" request_item_decisions : approval_action_id
+requester_decision_cycles "1" -- "0..*" request_item_decisions : cycle_id
+requests "1" -- "0..*" request_item_decisions : linked_request_id
+offices "1" -- "0..*" request_item_decisions : office_id
+requests "1" -- "0..*" request_item_decisions : request_id
+request_items "1" -- "0..*" request_item_decisions : request_item_id
+roles "1" -- "0..*" request_item_decisions : role_id
+request_item_decisions "0..1" -- "0..1" request_items : excluded_by_item_decision_id, id, exclusion_decision
+requests "1" -- "0..*" request_items : request_id
+resources "1" -- "0..*" request_items : resource_id
+requests "1" -- "0..*" requester_decision_cycles : linked_request_id
+requests "1" -- "0..*" requester_decision_cycles : request_id
+approval_actions "0..1" -- "0..*" requester_decision_cycles : terminated_by_action_id
+requester_decisions "1" -- "0..*" requester_decision_document_versions : requester_decision_id
+document_versions "1" -- "0..*" requester_decision_document_versions : document_version_id
+requester_decision_cycles "1" -- "0..1" requester_decisions : cycle_id
+requests "1" -- "0..*" requester_decisions : request_id
+users "1" -- "0..*" requester_decisions : requester_id
+departments "1" -- "0..*" requests : department_id
+resources "0..1" -- "0..*" requests : facility_resource_id
+requests "0..1" -- "0..1" requests : parent_request_id
+users "1" -- "0..*" requests : requester_id
+offices "1" -- "0..*" resource_code_sequences : office_id
+users "1" -- "0..*" resource_unavailability : created_by
+resources "1" -- "0..*" resource_unavailability : resource_id
+offices "1" -- "0..*" resources : office_id
+users "1" -- "0..*" schedule_blocks : created_by
+resources "1" -- "0..*" schedule_blocks : resource_id
+users "0..1" -- "0..*" settings : updated_by
+users "0..1" -- "0..*" settings : user_id
+attachments "0..1" -- "0..*" signature_versions : attachment_id
+users "1" -- "0..*" signature_versions : user_id
+departments "0..1" -- "0..*" users : department_id
+offices "0..1" -- "0..*" users : office_id
+roles "1" -- "0..*" users : role_id
+@enduml

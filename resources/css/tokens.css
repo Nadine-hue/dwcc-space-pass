@@ -1,0 +1,34 @@
+:root {
+    --sp-dash-sage: #D8E4DA;
+    --sp-dash-forest: #214E38;
+    --sp-dash-forest-hover: #183B2A;
+    --sp-dash-cream: #F6F7F4;
+    --sp-dash-white: #FFFFFF;
+    --sp-dash-text: #1F2937;
+    --sp-dash-muted: #6B7280;
+    --sp-dash-border: #E3E8E5;
+    --sp-dash-border-soft: #E8EEE9;
+    --sp-dash-accent: #EDF2EE;
+    --sp-dash-success-bg: #EAF5EC;
+    --sp-dash-success-text: #27623A;
+    --sp-dash-danger-bg: #FDF3F3;
+    --sp-dash-danger-icon-bg: #FCE8E8;
+    --sp-dash-danger-border: #E7C7C7;
+    --sp-dash-danger-text: #9B4F4F;
+    --sp-dash-success-dot: #22A447;
+    --sp-dash-success-glow: rgb(34 164 71 / .35);
+    --sp-dash-nav-hover: rgb(255 255 255 / .42);
+    --sp-dash-space-1: .25rem;
+    --sp-dash-space-2: .5rem;
+    --sp-dash-space-3: .75rem;
+    --sp-dash-space-4: 1rem;
+    --sp-dash-space-5: 1.25rem;
+    --sp-dash-space-6: 1.5rem;
+    --sp-dash-radius-sm: .5rem;
+    --sp-dash-radius-md: .75rem;
+    --sp-dash-radius-lg: 1rem;
+    --sp-dash-radius-xl: 1.25rem;
+    --sp-dash-radius-pill: 9999px;
+    --sp-dash-shadow-sm: 0 1px 2px rgb(31 41 55 / .06);
+    --sp-dash-shadow-hover: 0 8px 18px rgb(31 41 55 / .10);
+}

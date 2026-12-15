@@ -1,0 +1,107 @@
+[
+  {
+    "file": "src/App.tsx",
+    "line": 3,
+    "endLine": 3,
+    "name": "EquipmentItem",
+    "code": "type EquipmentItem = { name: string; quantity: number };"
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 4,
+    "endLine": 11,
+    "name": "Request",
+    "code": "type Request = {\n  name: string; venue: string; date: string; time: string; status: string;\n  endDate?: string;\n  equipment?: EquipmentItem[];\n  contact?: string;\n  purpose?: string;\n  participants?: number;\n};"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 6,
+    "endLine": 6,
+    "name": "Role",
+    "code": "export type Role = typeof roles[number];"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 13,
+    "endLine": 13,
+    "name": "Status",
+    "code": "export type Status = typeof statuses[number];"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 14,
+    "endLine": 14,
+    "name": "User",
+    "code": "export type User = { id: string; name: string; email: string; role: Role; department: string; active: boolean; created: string };"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 15,
+    "endLine": 18,
+    "name": "Resource",
+    "code": "export type Resource = {\n  id: string; name: string; owner: Role; kind: 'Facility' | 'Equipment' | 'Service';\n  category: string; total: number; unavailable: number; active: boolean; capacity?: number; description: string;\n};"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 19,
+    "endLine": 19,
+    "name": "Item",
+    "code": "export type Item = { resourceId: string; quantity: number; released: number; returned: number; lost?: number; condition?: string };"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 20,
+    "endLine": 21,
+    "name": "Approval",
+    "code": "export type Approval = { role: Role; name: string; time: string; remarks: string; documents: string[]; signature: string;\n  documentSignatures?: { document: string; signature: string; name: string; time: string }[] };"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 22,
+    "endLine": 22,
+    "name": "Appeal",
+    "code": "export type Appeal = { reason: string; time: string; status: 'Pending' | 'Revision Authorized' | 'Denied'; resolution?: string; reviewer?: string };"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 23,
+    "endLine": 33,
+    "name": "RecordRequest",
+    "code": "export type RecordRequest = {\n  id: string; type: 'Facility' | 'Equipment' | 'Service'; title: string; requesterId: string;\n  requester: string; requesterRole: Role; department: string; facilityId: string;\n  classification: 'Academic' | 'Non-Academic'; purpose: string; start: string; end: string;\n  applied: string; status: Status; items: Item[]; approvals: Record<string, Approval>;\n  loi?: string; floorPlan?: string; parentId?: string; linkedId?: string; signature?: string;\n  loiData?: string; floorPlanData?: string;\n  rejection?: string; rejectingRole?: Role; revision?: string; appeals: Appeal[];\n  cancellation?: string; priority?: boolean; remarks?: string; serviceId?: string;\n  scheduleKind?: 'Institutional priority' | 'Unavailable';\n};"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 34,
+    "endLine": 34,
+    "name": "Log",
+    "code": "export type Log = { id: string; user: string; role: Role; action: string; record: string; time: string; details: string };"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 35,
+    "endLine": 35,
+    "name": "Notification",
+    "code": "export type Notification = { id: string; role: Role; userId?: string; title: string; text: string; requestId?: string; time: string; read: boolean };"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 36,
+    "endLine": 36,
+    "name": "Incident",
+    "code": "export type Incident = { id: string; requestId: string; resourceId: string; quantity: number; type: string; details: string; personnel: string; time: string };"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 37,
+    "endLine": 37,
+    "name": "DemoState",
+    "code": "export type DemoState = { requests: RecordRequest[]; resources: Resource[]; users: User[]; logs: Log[]; notifications: Notification[]; incidents: Incident[]; signatures: Record<string, string>; settings: Record<string, string> };"
+  },
+  {
+    "file": "src/space-pass-model.ts",
+    "line": 38,
+    "endLine": 38,
+    "name": "Stage",
+    "code": "export type Stage = { key: string; label: string; roles: Role[]; parallel?: boolean; either?: boolean };"
+  }
+]

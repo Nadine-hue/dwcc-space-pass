@@ -1,0 +1,200 @@
+[
+  {
+    "path": "src/App.tsx",
+    "sha256": "abd49834ffc591e163a569f1064132c71f1dc53da2766a7d632b70d3a8077528",
+    "bytes": 80636,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "src/SpacePass.tsx",
+    "sha256": "7d04bcd8ab00f85f4a5f340b68325b687d222c6aec09cca2808b3bfcf5a018e5",
+    "bytes": 49102,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "src/index.css",
+    "sha256": "e2880a91f4aac2eeba93144b1bf77ef0fb27a1a8eb9e134b2e4a1495a93b6a9b",
+    "bytes": 198,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "src/main.tsx",
+    "sha256": "ed58f0d3c47ed2f5271b3a5e383c68d5c6beb53bc9f0c5d72b852805169a7e30",
+    "bytes": 238,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "src/space-pass-account.tsx",
+    "sha256": "e068dd510d8d790acdd0c68129b48a7a1b599ce46340b7ed7b9c2e5aec507548",
+    "bytes": 12806,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "src/space-pass-forms.tsx",
+    "sha256": "72d3e1008dd1b388fb820efa64c7a94ee8e29cf2b092ca68e10c21bb6538fd34",
+    "bytes": 16515,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "src/space-pass-management.tsx",
+    "sha256": "49bbae75e49809de3be4b35b372b2dde868611612bd47ade1d592fc76634e7a8",
+    "bytes": 21399,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "src/space-pass-model.ts",
+    "sha256": "41cdf74cccdf685b612692d51ac5747896060622880cc655c3085796ddd90a6d",
+    "bytes": 22095,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "src/space-pass-records.tsx",
+    "sha256": "d48a48728e832e28367ecc11833b56995ed9187e284d2638c385004ee9be4249",
+    "bytes": 25393,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "src/space-pass-ui.tsx",
+    "sha256": "82c8acdd4b0a1644d5216d33abb34ce91b64a219d75d6e31f1d91b41ac85e00d",
+    "bytes": 20146,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "src/vite-env.d.ts",
+    "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "bytes": 38,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "package.json",
+    "sha256": "9c9204fb8bfbfa55473b57d531bfbfab5d5ecb0114e79239cbb96cb367598c89",
+    "bytes": 586,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "tsconfig.json",
+    "sha256": "9a1e96d63eaccd5416b2f78ecaccf2b3a27ca71e213fa5859cf5349c66123bf9",
+    "bytes": 556,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "vite.config.ts",
+    "sha256": "9187068f8e8093efc6405f861b5edc4db0d08ca183c30c9d3bfdd548c1a0cb87",
+    "bytes": 15643,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "index.html",
+    "sha256": "768eac67e6271681de61c23f1c94a6bf688607bbad2d0bccafd8f4bfe789a079",
+    "bytes": 440,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".mise.toml",
+    "sha256": "6d2834ef5f78a7dc4c384570a62b895137fdf63df171d237f0747932bd001435",
+    "bytes": 43,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "IMPLEMENTATION.md",
+    "sha256": "51002f78637c50e87f539a2fae3f3d78a1e39b7046af00f2297073dd67da30d6",
+    "bytes": 8586,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "scripts/verify-space-pass.mjs",
+    "sha256": "d8d373d70daaa19cad4396b2518ff77fe2f7d62fff528a4a25c124726ae144ef",
+    "bytes": 7314,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "CLAUDE.md",
+    "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "bytes": 11,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "6770e60e045a25964f62df2a396a19b3f5c402facbf43c73c125b021b2fc5674",
+    "bytes": 424,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".gitattributes",
+    "sha256": "fdd53ecc7bf79a69d3ef228ec98e0151f10e02702b90b553f04785b61db68354",
+    "bytes": 7728,
+    "status": "VERIFIED"
+  },
+  {
+    "path": "public/.gitattributes",
+    "sha256": "cc5569403b253a8e7f72de4d8c16054cd36abbc68065e21678e5ed5ace1b42d6",
+    "bytes": 125,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".figma/README.md",
+    "sha256": "6ab2aa81b6dee16d3426441f67c7f0f1d4562ed358431aea232a543ad76bbdac",
+    "bytes": 664,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".figma/make/langserver",
+    "sha256": "e6b9034d28bbc82e6333a3b77f8d5fd593ac54eeed7e4e76569329fdbb534fff",
+    "bytes": 106,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".figma/make/install",
+    "sha256": "90705d33ffd6b0700def7f2f304fd24ae04e17af5fc7d8437df44cf546d64891",
+    "bytes": 90,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".figma/make/dev.json",
+    "sha256": "b085a13de1d547bc4b5906dc1d921a6f20d07816d019e76ffd31910c57a56b5c",
+    "bytes": 937,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".figma/make/analyze-routes",
+    "sha256": "7a81578bcfa5ba5f2105d7165e0cd2d8d1c6151d2a0c5ba766b3ef1c824ee788",
+    "bytes": 70,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".figma/make/deploy",
+    "sha256": "fe35b0aff744f5aa8bb16eb1590c720ff6b0ff4bce9ede78f73e02bbfd7e7f3f",
+    "bytes": 88,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".figma/make/format",
+    "sha256": "254598ef0d1a61c3abc2a426c7065487ca140c8f9b90e4d66ea05dff20832335",
+    "bytes": 63,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".figma/make/dev",
+    "sha256": "91f795e632539988b0fe3de57084839f41a827ba5c274590388f7d0650ec2314",
+    "bytes": 52,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".figma/make/site.json",
+    "sha256": "e55b3ee45a131ba93f5abd40e27c78d89bfc2707602e3224facd607005465644",
+    "bytes": 278,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".figma/make/deploy-preview",
+    "sha256": "3b82ce85bad03ce7b0e4e288a6e40e5caf119c41a392de3d3420ff17c42d0e8b",
+    "bytes": 163,
+    "status": "VERIFIED"
+  },
+  {
+    "path": ".figma/make/deploy.json",
+    "sha256": "684b3b8d6086c8b0a68952482fb08d1990bae8a598e13626373388a7d8465b50",
+    "bytes": 26,
+    "status": "VERIFIED"
+  }
+]

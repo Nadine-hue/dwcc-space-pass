@@ -1,0 +1,24 @@
+.sp-landing-hero {
+    background-color: #163e2d;
+}
+
+.sp-landing-hero-photo {
+    object-position: center 43%;
+}
+
+.sp-landing-card {
+    transition: box-shadow .18s ease, transform .18s ease;
+}
+
+@media (hover: hover) {
+    .sp-landing-card:hover {
+        box-shadow: 0 10px 28px rgb(22 62 45 / .09);
+        transform: translateY(-2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sp-landing-card {
+        transition: none;
+    }
+}

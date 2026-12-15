@@ -1,0 +1,467 @@
+%% Live MySQL 8.0.46 schema: 30 application tables, 76 physical FK constraints.
+%% Infrastructure tables are documented in the dictionary, not drawn here.
+erDiagram
+    appeals {
+        bigint_unsigned id PK
+        bigint_unsigned request_id FK
+        bigint_unsigned submitted_by FK
+        text reason
+        varchar_40 status
+        bigint_unsigned reviewed_by FK
+        bigint_unsigned reviewing_role_id FK
+        text resolution
+        datetime_6 submitted_at
+        datetime_6 resolved_at
+    }
+    approval_action_documents {
+        bigint_unsigned id PK
+        bigint_unsigned approval_action_id FK
+        bigint_unsigned document_version_id FK
+        bigint_unsigned signature_version_id FK
+        bigint_unsigned signer_user_id FK
+        char_64 document_sha256
+        varchar_255 signer_name_snapshot
+        varchar_100 signer_role_snapshot
+        datetime_6 signed_at
+    }
+    approval_actions {
+        bigint_unsigned id PK
+        bigint_unsigned request_id FK
+        bigint_unsigned actor_id FK
+        varchar_50 action_type
+        varchar_100 stage_key
+        int_unsigned workflow_round
+        int_unsigned revision_number
+        varchar_100 consent_text_version
+        text consent_snapshot
+        datetime_6 reauthenticated_at
+        datetime_6 confirmed_at
+        varchar_128 idempotency_key
+        bigint_unsigned request_lock_version
+        varchar_40 outcome
+    }
+    attachments {
+        bigint_unsigned id PK
+        bigint_unsigned document_version_id FK
+        bigint_unsigned uploaded_by FK
+        varchar_50 disk
+        varchar_500 path
+        varchar_255 original_name
+        varchar_100 detected_mime
+        bigint_unsigned byte_size
+        char_64 sha256
+        datetime_6 created_at
+    }
+    audit_events {
+        bigint_unsigned id PK
+        bigint_unsigned actor_id FK
+        varchar_100 actor_role_snapshot
+        varchar_150 actor_department_snapshot
+        varchar_100 action
+        varchar_100 auditable_type
+        bigint_unsigned auditable_id
+        varchar_30 outcome
+        json details
+        char_36 correlation_id
+        datetime_6 occurred_at
+    }
+    departments {
+        bigint_unsigned id PK
+        varchar_150 name
+        varchar_50 code
+        tinyint_1 active
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    document_versions {
+        bigint_unsigned id PK
+        bigint_unsigned document_id FK
+        int_unsigned version_number
+        json content_snapshot
+        varchar_500 storage_path
+        char_64 content_sha256
+        bigint_unsigned created_by FK
+        datetime_6 superseded_at
+        datetime_6 created_at
+    }
+    equipment_incidents {
+        bigint_unsigned id PK
+        bigint_unsigned request_id FK
+        bigint_unsigned request_item_id FK
+        bigint_unsigned resource_id FK
+        bigint_unsigned movement_id FK
+        bigint_unsigned reported_by FK
+        varchar_20 type
+        int_unsigned quantity
+        text details
+        datetime_6 occurred_at
+    }
+    equipment_movements {
+        bigint_unsigned id PK
+        bigint_unsigned request_item_id FK
+        bigint_unsigned resource_id FK
+        bigint_unsigned actor_id FK
+        varchar_20 type
+        int_unsigned quantity
+        varchar_30 item_condition
+        text remarks
+        datetime_6 occurred_at
+        varchar_128 idempotency_key
+    }
+    idempotency_keys {
+        bigint_unsigned id PK
+        bigint_unsigned actor_id FK
+        varchar_128 key
+        varchar_100 action
+        bigint_unsigned request_id FK
+        char_64 request_hash
+        json response_snapshot
+        datetime_6 created_at
+        datetime_6 expires_at
+    }
+    notifications {
+        char_36 id PK
+        varchar_255 type
+        varchar_255 notifiable_type
+        bigint_unsigned notifiable_id
+        json data
+        datetime_6 read_at
+        bigint_unsigned request_id FK
+        bigint_unsigned requester_decision_cycle_id FK
+        varchar_30 delivery_channel
+        varchar_30 delivery_status
+        text delivery_error
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    offices {
+        bigint_unsigned id PK
+        varchar_150 name
+        varchar_60 code
+        bigint_unsigned manager_role_id FK
+        tinyint_1 active
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    personnel_assignments {
+        bigint_unsigned id PK
+        bigint_unsigned department_id FK
+        bigint_unsigned role_id FK
+        bigint_unsigned user_id FK
+        bigint_unsigned assigned_by FK
+        tinyint_1 active
+        datetime_6 starts_at
+        datetime_6 ends_at
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    request_approvals {
+        bigint_unsigned id PK
+        bigint_unsigned request_id FK
+        bigint_unsigned approval_action_id FK
+        varchar_100 stage_key
+        int_unsigned workflow_round
+        int_unsigned revision_number
+        bigint_unsigned role_id FK
+        bigint_unsigned actor_id FK
+        varchar_30 decision
+        text remarks
+        datetime_6 occurred_at
+    }
+    request_documents {
+        bigint_unsigned id PK
+        bigint_unsigned request_id FK
+        varchar_50 kind
+        varchar_255 title
+        varchar_100 shared_group_key
+        bigint_unsigned current_version_id FK
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    request_events {
+        bigint_unsigned id PK
+        bigint_unsigned request_id FK
+        bigint_unsigned actor_id FK
+        varchar_80 event_type
+        varchar_40 from_status
+        varchar_40 to_status
+        json details
+        datetime_6 occurred_at
+    }
+    request_item_decisions {
+        bigint_unsigned id PK
+        bigint_unsigned cycle_id FK
+        bigint_unsigned request_id FK
+        bigint_unsigned linked_request_id FK
+        bigint_unsigned request_item_id FK
+        bigint_unsigned approval_action_id FK
+        bigint_unsigned office_id FK
+        bigint_unsigned actor_id FK
+        bigint_unsigned role_id FK
+        varchar_100 stage_key
+        int_unsigned workflow_round
+        int_unsigned revision_number
+        varchar_20 decision
+        text reason
+        datetime_6 decided_at
+        datetime_6 created_at
+    }
+    request_items {
+        bigint_unsigned id PK
+        bigint_unsigned request_id FK
+        bigint_unsigned resource_id FK
+        int_unsigned requested_quantity
+        int_unsigned released_quantity
+        int_unsigned returned_quantity
+        int_unsigned lost_quantity
+        varchar_30 latest_condition
+        varchar_20 fulfillment_status
+        datetime_6 excluded_at
+        bigint_unsigned excluded_by_item_decision_id FK
+        varchar_20 exclusion_decision FK
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    requester_decision_cycles {
+        bigint_unsigned id PK
+        bigint_unsigned request_id FK
+        bigint_unsigned linked_request_id FK
+        varchar_100 stage_key
+        int_unsigned workflow_round
+        int_unsigned revision_number
+        varchar_30 status
+        bigint_unsigned unresolved_request_id
+        datetime_6 opened_at
+        datetime_6 completed_at
+        datetime_6 awaiting_at
+        datetime_6 notified_at
+        datetime_6 resolved_at
+        datetime_6 terminated_at
+        text termination_reason
+        bigint_unsigned terminated_by_action_id FK
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    requester_decision_document_versions {
+        bigint_unsigned id PK
+        bigint_unsigned requester_decision_id FK
+        bigint_unsigned document_version_id FK
+        varchar_50 document_kind
+    }
+    requester_decisions {
+        bigint_unsigned id PK
+        bigint_unsigned cycle_id FK
+        bigint_unsigned request_id FK
+        bigint_unsigned requester_id FK
+        varchar_20 decision
+        int_unsigned from_workflow_round
+        int_unsigned from_revision_number
+        int_unsigned to_workflow_round
+        int_unsigned to_revision_number
+        bigint_unsigned request_lock_version
+        varchar_128 idempotency_key
+        varchar_100 confirmation_text_version
+        text confirmation_snapshot
+        datetime_6 reauthenticated_at
+        datetime_6 decided_at
+        datetime_6 created_at
+    }
+    requests {
+        bigint_unsigned id PK
+        varchar_100 public_reference
+        varchar_20 type
+        bigint_unsigned requester_id FK
+        bigint_unsigned department_id FK
+        bigint_unsigned facility_resource_id FK
+        bigint_unsigned parent_request_id FK
+        varchar_255 title
+        varchar_30 classification
+        text purpose
+        varchar_255 location
+        datetime_6 starts_at
+        datetime_6 ends_at
+        date applied_on
+        varchar_40 status
+        varchar_255 requester_name_snapshot
+        varchar_100 requester_role_snapshot
+        varchar_150 department_snapshot
+        text rejection_reason
+        text revision_reason
+        text cancellation_reason
+        text revocation_reason
+        bigint_unsigned optimistic_version
+        int_unsigned revision_number
+        int_unsigned workflow_round
+        datetime_6 submitted_at
+        datetime_6 cancelled_at
+        datetime_6 expired_at
+        datetime_6 completed_at
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    resource_code_sequences {
+        bigint_unsigned id PK
+        bigint_unsigned office_id FK
+        varchar_20 kind
+        bigint_unsigned last_number
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    resource_unavailability {
+        bigint_unsigned id PK
+        bigint_unsigned resource_id FK
+        int_unsigned quantity
+        datetime_6 starts_at
+        datetime_6 ends_at
+        varchar_500 reason
+        bigint_unsigned created_by FK
+        tinyint_1 active
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    resources {
+        bigint_unsigned id PK
+        bigint_unsigned office_id FK
+        varchar_20 kind
+        varchar_255 name
+        varchar_80 code
+        varchar_150 category
+        int_unsigned total_quantity
+        int_unsigned unavailable_quantity
+        int_unsigned capacity
+        tinyint_1 active
+        text description
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    roles {
+        bigint_unsigned id PK
+        varchar_100 name
+        varchar_60 code
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    schedule_blocks {
+        bigint_unsigned id PK
+        bigint_unsigned resource_id FK
+        varchar_30 kind
+        datetime_6 starts_at
+        datetime_6 ends_at
+        varchar_255 title
+        text reason
+        bigint_unsigned created_by FK
+        tinyint_1 active
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    settings {
+        bigint_unsigned id PK
+        bigint_unsigned user_id FK
+        varchar_30 scope
+        varchar_100 owner_key
+        varchar_120 key
+        json value
+        bigint_unsigned updated_by FK
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    signature_versions {
+        bigint_unsigned id PK
+        bigint_unsigned user_id FK
+        bigint_unsigned attachment_id FK
+        int_unsigned version_number
+        char_64 sha256
+        tinyint_1 active
+        datetime_6 uploaded_at
+        datetime_6 superseded_at
+    }
+    users {
+        bigint_unsigned id PK
+        varchar_255 name
+        varchar_255 email
+        datetime_6 email_verified_at
+        varchar_255 password
+        bigint_unsigned role_id FK
+        bigint_unsigned department_id FK
+        bigint_unsigned office_id FK
+        tinyint_1 active
+        varchar_100 remember_token
+        timestamp_6 created_at
+        timestamp_6 updated_at
+    }
+    requests ||--o{ appeals : "request_id"
+    users o|--o{ appeals : "reviewed_by"
+    roles o|--o{ appeals : "reviewing_role_id"
+    users ||--o{ appeals : "submitted_by"
+    approval_actions ||--o{ approval_action_documents : "approval_action_id"
+    document_versions ||--o{ approval_action_documents : "document_version_id"
+    signature_versions o|--o{ approval_action_documents : "signature_version_id"
+    users ||--o{ approval_action_documents : "signer_user_id"
+    users ||--o{ approval_actions : "actor_id"
+    requests ||--o{ approval_actions : "request_id"
+    document_versions o|--o{ attachments : "document_version_id"
+    users ||--o{ attachments : "uploaded_by"
+    users o|--o{ audit_events : "actor_id"
+    users ||--o{ document_versions : "created_by"
+    request_documents ||--o{ document_versions : "document_id"
+    equipment_movements o|--o{ equipment_incidents : "movement_id"
+    users ||--o{ equipment_incidents : "reported_by"
+    requests ||--o{ equipment_incidents : "request_id"
+    request_items ||--o{ equipment_incidents : "request_item_id"
+    resources ||--o{ equipment_incidents : "resource_id"
+    users ||--o{ equipment_movements : "actor_id"
+    request_items ||--o{ equipment_movements : "request_item_id"
+    resources ||--o{ equipment_movements : "resource_id"
+    users ||--o{ idempotency_keys : "actor_id"
+    requests o|--o{ idempotency_keys : "request_id"
+    requests o|--o{ notifications : "request_id"
+    requester_decision_cycles o|--o| notifications : "requester_decision_cycle_id"
+    roles o|--o{ offices : "manager_role_id"
+    users ||--o{ personnel_assignments : "assigned_by"
+    departments ||--o{ personnel_assignments : "department_id"
+    roles ||--o{ personnel_assignments : "role_id"
+    users ||--o{ personnel_assignments : "user_id"
+    users ||--o{ request_approvals : "actor_id"
+    approval_actions ||--o{ request_approvals : "approval_action_id"
+    requests ||--o{ request_approvals : "request_id"
+    roles ||--o{ request_approvals : "role_id"
+    document_versions o|--o| request_documents : "current_version_id, id"
+    requests ||--o{ request_documents : "request_id"
+    users o|--o{ request_events : "actor_id"
+    requests ||--o{ request_events : "request_id"
+    users ||--o{ request_item_decisions : "actor_id"
+    approval_actions ||--o{ request_item_decisions : "approval_action_id"
+    requester_decision_cycles ||--o{ request_item_decisions : "cycle_id"
+    requests ||--o{ request_item_decisions : "linked_request_id"
+    offices ||--o{ request_item_decisions : "office_id"
+    requests ||--o{ request_item_decisions : "request_id"
+    request_items ||--o{ request_item_decisions : "request_item_id"
+    roles ||--o{ request_item_decisions : "role_id"
+    request_item_decisions o|--o| request_items : "excluded_by_item_decision_id, id, exclusion_decision"
+    requests ||--o{ request_items : "request_id"
+    resources ||--o{ request_items : "resource_id"
+    requests ||--o{ requester_decision_cycles : "linked_request_id"
+    requests ||--o{ requester_decision_cycles : "request_id"
+    approval_actions o|--o{ requester_decision_cycles : "terminated_by_action_id"
+    requester_decisions ||--o{ requester_decision_document_versions : "requester_decision_id"
+    document_versions ||--o{ requester_decision_document_versions : "document_version_id"
+    requester_decision_cycles ||--o| requester_decisions : "cycle_id"
+    requests ||--o{ requester_decisions : "request_id"
+    users ||--o{ requester_decisions : "requester_id"
+    departments ||--o{ requests : "department_id"
+    resources o|--o{ requests : "facility_resource_id"
+    requests o|--o| requests : "parent_request_id"
+    users ||--o{ requests : "requester_id"
+    offices ||--o{ resource_code_sequences : "office_id"
+    users ||--o{ resource_unavailability : "created_by"
+    resources ||--o{ resource_unavailability : "resource_id"
+    offices ||--o{ resources : "office_id"
+    users ||--o{ schedule_blocks : "created_by"
+    resources ||--o{ schedule_blocks : "resource_id"
+    users o|--o{ settings : "updated_by"
+    users o|--o{ settings : "user_id"
+    attachments o|--o{ signature_versions : "attachment_id"
+    users ||--o{ signature_versions : "user_id"
+    departments o|--o{ users : "department_id"
+    offices o|--o{ users : "office_id"
+    roles ||--o{ users : "role_id"

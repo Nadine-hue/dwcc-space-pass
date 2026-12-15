@@ -1,0 +1,54 @@
+{
+  "id": "OWN-OPTION-A",
+  "status": "CONFIRMED OWNER DECISION",
+  "authorityOrder": [
+    "Latest project owner decisions",
+    "Current Figma Make source and verified behavior",
+    "Updated confirmed business requirements",
+    "Updated approved ERD/MySQL schema once supplied",
+    "Handoff implementation recommendations"
+  ],
+  "scope": {
+    "departments": [
+      "Information Technology",
+      "Accountancy",
+      "Business, Hospitality and Tourism Management",
+      "Criminal Justice",
+      "Education",
+      "Engineering",
+      "Architecture and Fine Arts",
+      "Arts and Sciences"
+    ],
+    "roles": [
+      "Student",
+      "Adviser",
+      "Dean",
+      "VPAA",
+      "VPA",
+      "COMLAB",
+      "ISSO",
+      "Properties Personnel",
+      "GS Supervisor",
+      "ISSO Lights and Sounds Personnel",
+      "System Administrator"
+    ],
+    "inventoryOwningOffices": [
+      "COMLAB",
+      "ISSO",
+      "Properties Personnel",
+      "GS Supervisor",
+      "ISSO Lights and Sounds Personnel"
+    ]
+  },
+  "historicalRestrictionsSuperseded": [
+    "BSIT-only",
+    "Single designated facility requester",
+    "ISSO and COMLAB only",
+    "Manual approval only",
+    "No electronic approval",
+    "No electronic signatures",
+    "Historical limited approval hierarchy/roles/department administration"
+  ],
+  "implementationBoundary": "Preserve production-intended features; replace demonstration mechanisms; source defects remain documented and corrected without silent policy invention.",
+  "remainingSchemaAuthority": "All relational structures PROVISIONAL; no updated approved ERD supplied."
+}

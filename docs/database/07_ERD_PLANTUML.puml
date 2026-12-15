@@ -1,0 +1,294 @@
+@startuml
+hide methods
+skinparam linetype ortho
+
+' Attribute lines intentionally use actual newlines; full definitions are in 03_DATA_DICTIONARY.md.
+entity departments {
+  * id : BIGINT <<PK>>
+  name : VARCHAR <<UK>>
+  code : VARCHAR <<UK>>
+  active : BOOLEAN
+}
+entity roles {
+  * id : BIGINT <<PK>>
+  name : VARCHAR <<UK>>
+  code : VARCHAR <<UK>>
+}
+entity offices {
+  * id : BIGINT <<PK>>
+  name : VARCHAR <<UK>>
+  code : VARCHAR <<UK>>
+  manager_role_id : BIGINT <<FK>>
+}
+entity users {
+  * id : BIGINT <<PK>>
+  name : VARCHAR
+  email : VARCHAR <<UK>>
+  role_id : BIGINT <<FK>>
+  department_id : BIGINT <<FK>>
+  office_id : BIGINT <<FK>>
+  active : BOOLEAN
+}
+entity personnel_assignments {
+  * id : BIGINT <<PK>>
+  department_id : BIGINT <<FK>>
+  role_id : BIGINT <<FK>>
+  user_id : BIGINT <<FK>>
+  assigned_by : BIGINT <<FK>>
+  active : BOOLEAN
+}
+entity resources {
+  * id : BIGINT <<PK>>
+  office_id : BIGINT <<FK>>
+  kind : VARCHAR
+  name : VARCHAR
+  code : VARCHAR <<UK>>
+  total_quantity : INT
+  unavailable_quantity : INT
+  capacity : INT
+}
+entity resource_unavailability {
+  * id : BIGINT <<PK>>
+  resource_id : BIGINT <<FK>>
+  quantity : INT
+  starts_at : DATETIME
+  ends_at : DATETIME
+  created_by : BIGINT <<FK>>
+}
+entity resource_code_sequences {
+  * id : BIGINT <<PK>>
+  office_id : BIGINT <<FK>>
+  kind : VARCHAR
+  last_number : BIGINT
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+entity requests {
+  * id : BIGINT <<PK>>
+  public_reference : VARCHAR <<UK>>
+  type : VARCHAR
+  requester_id : BIGINT <<FK>>
+  department_id : BIGINT <<FK>>
+  facility_resource_id : BIGINT <<FK>>
+  parent_request_id : BIGINT <<FK>>
+  title : VARCHAR
+  classification : VARCHAR
+  purpose : TEXT
+  starts_at : DATETIME
+  ends_at : DATETIME
+  status : VARCHAR
+  optimistic_version : BIGINT
+  revision_number : INT
+  workflow_round : INT
+}
+entity request_items {
+  * id : BIGINT <<PK>>
+  request_id : BIGINT <<FK>>
+  resource_id : BIGINT <<FK>>
+  requested_quantity : INT
+  released_quantity : INT
+  returned_quantity : INT
+  lost_quantity : INT
+}
+entity request_documents {
+  * id : BIGINT <<PK>>
+  request_id : BIGINT <<FK>>
+  kind : VARCHAR
+  current_version_id : BIGINT <<FK>>
+}
+entity document_versions {
+  * id : BIGINT <<PK>>
+  document_id : BIGINT <<FK>>
+  version_number : INT
+  content_snapshot : JSON
+  content_sha256 : CHAR
+  created_by : BIGINT <<FK>>
+}
+entity attachments {
+  * id : BIGINT <<PK>>
+  document_version_id : BIGINT <<FK>>
+  uploaded_by : BIGINT <<FK>>
+  disk : VARCHAR
+  path : VARCHAR
+  sha256 : CHAR
+}
+entity signature_versions {
+  * id : BIGINT <<PK>>
+  user_id : BIGINT <<FK>>
+  attachment_id : BIGINT <<FK>>
+  version_number : INT
+  sha256 : CHAR
+  active : BOOLEAN
+}
+entity approval_actions {
+  * id : BIGINT <<PK>>
+  request_id : BIGINT <<FK>>
+  actor_id : BIGINT <<FK>>
+  action_type : VARCHAR
+  stage_key : VARCHAR
+  workflow_round : INT
+  revision_number : INT
+  idempotency_key : VARCHAR
+  request_lock_version : BIGINT
+}
+entity approval_action_documents {
+  * id : BIGINT <<PK>>
+  approval_action_id : BIGINT <<FK>>
+  document_version_id : BIGINT <<FK>>
+  signature_version_id : BIGINT <<FK>>
+  signer_user_id : BIGINT <<FK>>
+  document_sha256 : CHAR
+  signed_at : DATETIME
+}
+entity request_approvals {
+  * id : BIGINT <<PK>>
+  request_id : BIGINT <<FK>>
+  approval_action_id : BIGINT <<FK>>
+  stage_key : VARCHAR
+  workflow_round : INT
+  revision_number : INT
+  role_id : BIGINT <<FK>>
+  actor_id : BIGINT <<FK>>
+  decision : VARCHAR
+}
+entity appeals {
+  * id : BIGINT <<PK>>
+  request_id : BIGINT <<FK>>
+  submitted_by : BIGINT <<FK>>
+  status : VARCHAR
+  reviewed_by : BIGINT <<FK>>
+  reviewing_role_id : BIGINT <<FK>>
+}
+entity equipment_movements {
+  * id : BIGINT <<PK>>
+  request_item_id : BIGINT <<FK>>
+  resource_id : BIGINT <<FK>>
+  actor_id : BIGINT <<FK>>
+  type : VARCHAR
+  quantity : INT
+  idempotency_key : VARCHAR
+}
+entity equipment_incidents {
+  * id : BIGINT <<PK>>
+  request_id : BIGINT <<FK>>
+  request_item_id : BIGINT <<FK>>
+  resource_id : BIGINT <<FK>>
+  movement_id : BIGINT <<FK>>
+  reported_by : BIGINT <<FK>>
+  type : VARCHAR
+  quantity : INT
+}
+entity schedule_blocks {
+  * id : BIGINT <<PK>>
+  resource_id : BIGINT <<FK>>
+  kind : VARCHAR
+  starts_at : DATETIME
+  ends_at : DATETIME
+  created_by : BIGINT <<FK>>
+  active : BOOLEAN
+}
+entity notifications {
+  * id : CHAR <<PK>>
+  type : VARCHAR
+  notifiable_type : VARCHAR
+  notifiable_id : BIGINT
+  data : JSON
+  read_at : DATETIME
+  request_id : BIGINT <<FK>>
+  delivery_status : VARCHAR
+}
+entity audit_events {
+  * id : BIGINT <<PK>>
+  actor_id : BIGINT <<FK>>
+  action : VARCHAR
+  auditable_type : VARCHAR
+  auditable_id : BIGINT
+  details : JSON
+  occurred_at : DATETIME
+}
+entity settings {
+  * id : BIGINT <<PK>>
+  user_id : BIGINT <<FK>>
+  scope : VARCHAR
+  owner_key : VARCHAR
+  key : VARCHAR
+  value : JSON
+  updated_by : BIGINT <<FK>>
+}
+entity idempotency_keys {
+  * id : BIGINT <<PK>>
+  actor_id : BIGINT <<FK>>
+  key : VARCHAR
+  action : VARCHAR
+  request_id : BIGINT <<FK>>
+  request_hash : CHAR
+}
+entity request_events {
+  * id : BIGINT <<PK>>
+  request_id : BIGINT <<FK>>
+  actor_id : BIGINT <<FK>>
+  event_type : VARCHAR
+  from_status : VARCHAR
+  to_status : VARCHAR
+  details : JSON
+}
+
+roles ||--o{ offices : manager_role_id
+roles ||--o{ users : role_id
+departments ||--o{ users : department_id
+offices ||--o{ users : office_id
+departments ||--o{ personnel_assignments : department_id
+roles ||--o{ personnel_assignments : role_id
+users ||--o{ personnel_assignments : user_id
+users ||--o{ personnel_assignments : assigned_by
+offices ||--o{ resources : office_id
+offices ||--o{ resource_code_sequences : office_id
+resources ||--o{ resource_unavailability : resource_id
+users ||--o{ resource_unavailability : created_by
+users ||--o{ requests : requester_id
+departments ||--o{ requests : department_id
+resources ||--o{ requests : facility_resource_id
+requests ||--o{ requests : parent_request_id
+requests ||--o{ request_items : request_id
+resources ||--o{ request_items : resource_id
+requests ||--o{ request_documents : request_id
+request_documents ||--o{ document_versions : document_id
+users ||--o{ document_versions : created_by
+document_versions ||--o{ request_documents : current_version_id
+document_versions ||--o{ attachments : document_version_id
+users ||--o{ attachments : uploaded_by
+users ||--o{ signature_versions : user_id
+attachments ||--o{ signature_versions : attachment_id
+requests ||--o{ approval_actions : request_id
+users ||--o{ approval_actions : actor_id
+approval_actions ||--o{ approval_action_documents : approval_action_id
+document_versions ||--o{ approval_action_documents : document_version_id
+signature_versions ||--o{ approval_action_documents : signature_version_id
+users ||--o{ approval_action_documents : signer_user_id
+requests ||--o{ request_approvals : request_id
+approval_actions ||--o{ request_approvals : approval_action_id
+roles ||--o{ request_approvals : role_id
+users ||--o{ request_approvals : actor_id
+requests ||--o{ appeals : request_id
+users ||--o{ appeals : submitted_by
+users ||--o{ appeals : reviewed_by
+roles ||--o{ appeals : reviewing_role_id
+request_items ||--o{ equipment_movements : request_item_id
+resources ||--o{ equipment_movements : resource_id
+users ||--o{ equipment_movements : actor_id
+requests ||--o{ equipment_incidents : request_id
+request_items ||--o{ equipment_incidents : request_item_id
+resources ||--o{ equipment_incidents : resource_id
+equipment_movements ||--o{ equipment_incidents : movement_id
+users ||--o{ equipment_incidents : reported_by
+resources ||--o{ schedule_blocks : resource_id
+users ||--o{ schedule_blocks : created_by
+requests ||--o{ notifications : request_id
+users ||--o{ audit_events : actor_id
+users ||--o{ settings : user_id
+users ||--o{ settings : updated_by
+users ||--o{ idempotency_keys : actor_id
+requests ||--o{ idempotency_keys : request_id
+requests ||--o{ request_events : request_id
+users ||--o{ request_events : actor_id
+@enduml

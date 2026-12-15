@@ -1,0 +1,25 @@
+flowchart TD
+ Public --> Login
+ Public --> Registration --> Verification --> Login
+ Login -->|real assigned account session| Dashboard
+ Dashboard --> FacilityForm
+ Dashboard --> EquipmentForm
+ EquipmentForm --> ServiceForm
+ FacilityForm --> Review
+ EquipmentForm --> Review
+ ServiceForm --> Review
+ Review -->|password and explicit consent| SignedSubmission
+ SignedSubmission --> RequestRecords --> Detail
+ Detail --> EligibleStage
+ EligibleStage -->|electronic approval and signed evidence| NextStage
+ NextStage -->|remaining| Detail
+ NextStage -->|all stages complete| Approved
+ Detail -->|current reviewer| Rejected
+ Rejected --> AppealPending
+ AppealPending -->|rejecting role authorizes| Revision
+ Revision --> Review
+ Detail -->|eligible owner and reason| Cancelled
+ Approved -->|recorded approving role and reason| Revoked
+ Approved --> Release --> ReturnInspection
+ ReturnInspection --> Incident
+ ReturnInspection -->|all issued and returned standalone| Completed

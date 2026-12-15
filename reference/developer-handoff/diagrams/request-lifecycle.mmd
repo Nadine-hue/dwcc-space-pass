@@ -1,0 +1,19 @@
+stateDiagram-v2
+ [*] --> Draft: Save draft
+ Draft --> Pending_Approval: signed submission
+ Pending_Approval --> Pending_Approval: signed stage recorded
+ Submitted --> Pending_Approval: signed stage recorded
+ Pending_Approval --> Approved: all current route stages complete
+ Pending_Approval --> Rejected: current reviewer rejects
+ Pending_Approval --> Returned_for_Revision: authorized revision
+ Rejected --> Appeal_Pending: owner appeal
+ Appeal_Pending --> Returned_for_Revision: rejecting role authorizes
+ Appeal_Pending --> Rejected: denying appeal
+ Returned_for_Revision --> Pending_Approval: owner resubmits
+ Pending_Approval --> Expired: local end-time timer
+ Submitted --> Expired: local end-time timer
+ Draft --> Cancelled: eligible owner
+ Pending_Approval --> Cancelled: eligible owner
+ Approved --> Cancelled: owner no outstanding borrowing
+ Approved --> Revoked: recorded approving role
+ Approved --> Completed: standalone fully returned or service marked completed

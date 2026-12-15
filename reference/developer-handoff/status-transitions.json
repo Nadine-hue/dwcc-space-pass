@@ -1,0 +1,223 @@
+{
+  "canonicalStatuses": [
+    "Draft",
+    "Submitted",
+    "Pending Approval",
+    "Approved",
+    "Returned for Revision",
+    "Rejected",
+    "Appeal Pending",
+    "Cancelled",
+    "Revoked",
+    "Expired",
+    "Completed"
+  ],
+  "transitions": [
+    {
+      "id": "TRN-001",
+      "current": "new or editable",
+      "trigger": "Save Draft",
+      "role": "Student/Adviser",
+      "preconditions": "Role permitted; existing canEdit; bypass validate",
+      "next": "Draft",
+      "effects": "No stock/time hold; linked child may exist",
+      "handler": "saveRequest / RequestForm",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-011"
+    },
+    {
+      "id": "TRN-002",
+      "current": "Draft / Submitted / Pending Approval / Returned for Revision",
+      "trigger": "Review → Sign confirm",
+      "role": "Student/Adviser",
+      "preconditions": "validate then HTML consent; no confirm-time revalidate; existing canEdit",
+      "next": "Pending Approval",
+      "effects": "Time/quantity reservation starts; existing source approvals retained; applicable Adviser Facility self-endorsement is automatically pre-recorded after explicit submission consent, not an optional separate reviewer.",
+      "handler": "saveRequest",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-005"
+    },
+    {
+      "id": "TRN-003",
+      "current": "Submitted / Pending Approval",
+      "trigger": "Confirm approval, more stages remain",
+      "role": "Current stage role",
+      "preconditions": "canApprove; demo sign; no stock/conflict recheck",
+      "next": "Pending Approval",
+      "effects": "Approval map updated, next role notified; still holds",
+      "handler": "confirmApproval",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-006"
+    },
+    {
+      "id": "TRN-004",
+      "current": "Submitted / Pending Approval",
+      "trigger": "Confirm approval, all stages complete",
+      "role": "Current stage role",
+      "preconditions": "workflow.every(stageComplete)",
+      "next": "Approved",
+      "effects": "Same held allocation; calendar confirmed",
+      "handler": "confirmApproval",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-006"
+    },
+    {
+      "id": "TRN-005",
+      "current": "Submitted / Pending Approval",
+      "trigger": "Reject",
+      "role": "Current stage role",
+      "preconditions": "canApprove and reason",
+      "next": "Rejected",
+      "effects": "rejection and rejectingRole stored; held unissued allocation released by derived status",
+      "handler": "confirmReason",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-017"
+    },
+    {
+      "id": "TRN-006",
+      "current": "Submitted / Pending Approval",
+      "trigger": "Request revision",
+      "role": "Current stage role",
+      "preconditions": "canApprove and reason",
+      "next": "Returned for Revision",
+      "effects": "revision reason; approvals retained; no pending holds",
+      "handler": "confirmReason",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-015"
+    },
+    {
+      "id": "TRN-007",
+      "current": "Draft / Submitted / Pending Approval / Approved / Returned for Revision",
+      "trigger": "Cancel",
+      "role": "Owner",
+      "preconditions": "No released-returned-lost outstanding; reason",
+      "next": "Cancelled",
+      "effects": "cancellation reason; parent/child status sync; derived holds free",
+      "handler": "confirmReason",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-016"
+    },
+    {
+      "id": "TRN-008",
+      "current": "Approved",
+      "trigger": "Revoke",
+      "role": "Any recorded approving role",
+      "preconditions": "Role exists in approvals; reason",
+      "next": "Revoked",
+      "effects": "Unissued holds free, actual borrowed stays counted",
+      "handler": "confirmReason",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-019"
+    },
+    {
+      "id": "TRN-009",
+      "current": "Rejected",
+      "trigger": "Appeal",
+      "role": "Owner",
+      "preconditions": "reason",
+      "next": "Appeal Pending",
+      "effects": "Appeal appended; edits remain locked; no holds",
+      "handler": "confirmReason",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-018"
+    },
+    {
+      "id": "TRN-010",
+      "current": "Appeal Pending",
+      "trigger": "Authorize revision",
+      "role": "rejectingRole",
+      "preconditions": "reason; same role not necessarily original individual",
+      "next": "Returned for Revision",
+      "effects": "Latest appeal resolution stored; edit unlock",
+      "handler": "confirmReason",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-018"
+    },
+    {
+      "id": "TRN-011",
+      "current": "Appeal Pending",
+      "trigger": "Deny appeal",
+      "role": "rejectingRole",
+      "preconditions": "reason",
+      "next": "Rejected",
+      "effects": "Latest appeal Denied; edit locked",
+      "handler": "confirmReason",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-018"
+    },
+    {
+      "id": "TRN-012",
+      "current": "Submitted / Pending Approval",
+      "trigger": "Local expiry",
+      "role": "Browser load/timer",
+      "preconditions": "request.end < localNow",
+      "next": "Expired",
+      "effects": "Held time/quantity frees; timer creates notification, load does not",
+      "handler": "loadDemo / useEffect",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-020"
+    },
+    {
+      "id": "TRN-013",
+      "current": "Approved",
+      "trigger": "All equipment fully issued and physically returned",
+      "role": "Assigned manager",
+      "preconditions": "Every released===quantity and returned===quantity; type Equipment",
+      "next": "Completed",
+      "effects": "No further unissued/reserved or borrowed counts; lost units prevent completion",
+      "handler": "ReleaseReturn.submit",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-021"
+    },
+    {
+      "id": "TRN-014",
+      "current": "Approved",
+      "trigger": "Mark Service Completed",
+      "role": "ISSO Lights and Sounds Personnel",
+      "preconditions": "UI requires Approved; handler lacks status guard",
+      "next": "Completed",
+      "effects": "Service marked done, remarks stored; no physical stock",
+      "handler": "confirmReason",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-021"
+    },
+    {
+      "id": "TRN-015",
+      "current": "new",
+      "trigger": "Record priority/unavailable",
+      "role": "COMLAB/ISSO",
+      "preconditions": "End>start and conflict false; owned facility from select",
+      "next": "Approved",
+      "effects": "Schedule block immediately blocks as Facility; approvals empty intentionally",
+      "handler": "Priority form",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-024"
+    },
+    {
+      "id": "TRN-016",
+      "current": "any parent status",
+      "trigger": "Parent update",
+      "role": "Authorized parent mutation path",
+      "preconditions": "linkedId child exists",
+      "next": "parent status copied",
+      "effects": "Copies items/status/approval documents/reasons, but not all schedule/title/purpose fields",
+      "handler": "updateRecord",
+      "status": "VERIFIED source transition / SIMULATED persistence; preserve intended electronic workflow in Laravel with atomic policies, current state/version checks and audit",
+      "businessRule": "BR-014"
+    }
+  ],
+  "nonStatusOperations": [
+    "classification correction toggles Academic/Non-Academic without resetting approval map",
+    "release and partial return normally keep existing status",
+    "linked child cancellation clears parent items but leaves other parent fields"
+  ],
+  "unresolved": [
+    "Submitted has no ordinary active form entry; submit writes Pending Approval",
+    "Facility Completed has no normal transition",
+    "No restored/undo cancellation route",
+    "No automatic appeal escalation/delegation",
+    "Revision/classification changes retain source approvals; secure document-version invalidation policy unresolved",
+    "Service conflict status predicate differs from Facility and calendar visibility; resolve DEF-009",
+    "Legacy For Review, Pending, Declined and Received labels are not canonical statuses"
+  ]
+}

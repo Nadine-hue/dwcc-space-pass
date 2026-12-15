@@ -1,0 +1,731 @@
+[
+  {
+    "file": "src/App.tsx",
+    "line": 46,
+    "endLine": 46,
+    "owner": "Campus",
+    "name": "[failed, setFailed]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 55,
+    "endLine": 55,
+    "owner": "RequestDates",
+    "name": "[startDate, setStartDate]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 56,
+    "endLine": 56,
+    "owner": "RequestDates",
+    "name": "[endDate, setEndDate]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 174,
+    "endLine": 174,
+    "owner": "CalendarView",
+    "name": "[view, setView]",
+    "initial": "'Weekly'",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 175,
+    "endLine": 175,
+    "owner": "CalendarView",
+    "name": "[anchor, setAnchor]",
+    "initial": "() => new Date()",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 176,
+    "endLine": 176,
+    "owner": "CalendarView",
+    "name": "[enabledVenues, setEnabledVenues]",
+    "initial": "calendarVenues",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 177,
+    "endLine": 177,
+    "owner": "CalendarView",
+    "name": "[activeRequest, setActiveRequest]",
+    "initial": "null",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 178,
+    "endLine": 178,
+    "owner": "CalendarView",
+    "name": "[todayNavigation, setTodayNavigation]",
+    "initial": "0",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 319,
+    "endLine": 319,
+    "owner": "RequestSummaryList",
+    "name": "[filters, setFilters]",
+    "initial": "emptyFilters",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 320,
+    "endLine": 320,
+    "owner": "RequestSummaryList",
+    "name": "[requestType, setRequestType]",
+    "initial": "'Facility'",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 321,
+    "endLine": 321,
+    "owner": "RequestSummaryList",
+    "name": "[exportNotice, setExportNotice]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 481,
+    "endLine": 484,
+    "owner": "RequestDetails",
+    "name": "[draft, setDraft]",
+    "initial": "() => ({\n    ...request, endDate: request.endDate || request.date,\n    equipment: request.equipment?.map(item => ({ ...item })),\n  })",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 485,
+    "endLine": 485,
+    "owner": "RequestDetails",
+    "name": "[error, setError]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 552,
+    "endLine": 552,
+    "owner": "EquipmentRequestForm",
+    "name": "[quantities, setQuantities]",
+    "initial": "{}",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 553,
+    "endLine": 553,
+    "owner": "EquipmentRequestForm",
+    "name": "[error, setError]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 626,
+    "endLine": 626,
+    "owner": "App",
+    "name": "[screen, setScreen]",
+    "initial": "'Dashboard'",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 627,
+    "endLine": 627,
+    "owner": "App",
+    "name": "[menuOpen, setMenuOpen]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 628,
+    "endLine": 630,
+    "owner": "App",
+    "name": "[requests, setRequests]",
+    "initial": "() => {\n    try { return JSON.parse(localStorage.getItem('space-pass-requests') || 'null') || initialRequests; } catch { return initialRequests; }\n  }",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 631,
+    "endLine": 631,
+    "owner": "App",
+    "name": "[search, setSearch]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 632,
+    "endLine": 632,
+    "owner": "App",
+    "name": "[notice, setNotice]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 633,
+    "endLine": 633,
+    "owner": "App",
+    "name": "[status, setStatus]",
+    "initial": "'All requests'",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 634,
+    "endLine": 634,
+    "owner": "App",
+    "name": "[personalType, setPersonalType]",
+    "initial": "'Facility'",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 635,
+    "endLine": 635,
+    "owner": "App",
+    "name": "[showPassword, setShowPassword]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 636,
+    "endLine": 636,
+    "owner": "App",
+    "name": "[email, setEmail]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 637,
+    "endLine": 637,
+    "owner": "App",
+    "name": "[facilityError, setFacilityError]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 638,
+    "endLine": 638,
+    "owner": "App",
+    "name": "[selectedRequest, setSelectedRequest]",
+    "initial": "null",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 25,
+    "endLine": 25,
+    "owner": "SpacePass",
+    "name": "[state, setState]",
+    "initial": "loadDemo",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 26,
+    "endLine": 26,
+    "owner": "SpacePass",
+    "name": "[userId, setUserId]",
+    "initial": "'demo-0'",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 27,
+    "endLine": 27,
+    "owner": "SpacePass",
+    "name": "[page, setPage]",
+    "initial": "'Dashboard'",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 28,
+    "endLine": 28,
+    "owner": "SpacePass",
+    "name": "[publicPage, setPublicPage]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 29,
+    "endLine": 29,
+    "owner": "SpacePass",
+    "name": "[sidebar, setSidebar]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 30,
+    "endLine": 30,
+    "owner": "SpacePass",
+    "name": "[notice, setNotice]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 31,
+    "endLine": 31,
+    "owner": "SpacePass",
+    "name": "[storageError, setStorageError]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 32,
+    "endLine": 32,
+    "owner": "SpacePass",
+    "name": "[openId, setOpenId]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 33,
+    "endLine": 33,
+    "owner": "SpacePass",
+    "name": "[editing, setEditing]",
+    "initial": "",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 34,
+    "endLine": 34,
+    "owner": "SpacePass",
+    "name": "[action, setAction]",
+    "initial": "null",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 35,
+    "endLine": 35,
+    "owner": "SpacePass",
+    "name": "[notificationPanel, setNotificationPanel]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 36,
+    "endLine": 36,
+    "owner": "SpacePass",
+    "name": "[calendarStatus, setCalendarStatus]",
+    "initial": "'All schedule states'",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 37,
+    "endLine": 37,
+    "owner": "SpacePass",
+    "name": "[scheduleMode, setScheduleMode]",
+    "initial": "'Facility'",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 38,
+    "endLine": 38,
+    "owner": "SpacePass",
+    "name": "[priority, setPriority]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 39,
+    "endLine": 39,
+    "owner": "SpacePass",
+    "name": "[priorityError, setPriorityError]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 40,
+    "endLine": 40,
+    "owner": "SpacePass",
+    "name": "[demoState, setDemoState]",
+    "initial": "'Normal Data'",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 7,
+    "endLine": 7,
+    "owner": "PublicPages",
+    "name": "[email, setEmail]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 8,
+    "endLine": 8,
+    "owner": "PublicPages",
+    "name": "[show, setShow]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 9,
+    "endLine": 9,
+    "owner": "PublicPages",
+    "name": "[message, setMessage]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 10,
+    "endLine": 10,
+    "owner": "PublicPages",
+    "name": "[success, setSuccess]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 54,
+    "endLine": 54,
+    "owner": "AccountSettings",
+    "name": "[message, setMessage]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 55,
+    "endLine": 55,
+    "owner": "AccountSettings",
+    "name": "[error, setError]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 56,
+    "endLine": 56,
+    "owner": "AccountSettings",
+    "name": "[show, setShow]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 8,
+    "endLine": 8,
+    "owner": "EquipmentPicker",
+    "name": "[office, setOffice]",
+    "initial": "'All offices'",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 9,
+    "endLine": 9,
+    "owner": "EquipmentPicker",
+    "name": "[search, setSearch]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 32,
+    "endLine": 38,
+    "owner": "RequestForm",
+    "name": "[request, setRequest]",
+    "initial": "() => existing ? { ...existing, items: existing.items.map(item => ({ ...item })) } : ({\n    id: `${type === 'Facility' ? 'FACI' : type === 'Service' ? 'SRV' : 'EQ'}-DEMO-${Date.now().toString().slice(-7)}`,\n    type, title: '', requesterId: user.id, requester: user.name, requesterRole: user.role, department: user.department,\n    facilityId: type === 'Facility' ? state.resources.find(resource => resource.kind === 'Facility' && resource.active)?.id || '' : '',\n    classification: 'Academic', purpose: '', start: `${localDate(5)}T09:00`, end: `${localDate(5)}T12:00`,\n    applied: localDate(), status: 'Draft', items: [], approvals: {}, appeals: [],\n  })",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 39,
+    "endLine": 39,
+    "owner": "RequestForm",
+    "name": "[review, setReview]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 40,
+    "endLine": 40,
+    "owner": "RequestForm",
+    "name": "[sign, setSign]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 41,
+    "endLine": 41,
+    "owner": "RequestForm",
+    "name": "[linkedForm, setLinkedForm]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 42,
+    "endLine": 42,
+    "owner": "RequestForm",
+    "name": "[error, setError]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 9,
+    "endLine": 9,
+    "owner": "ResourceManagement",
+    "name": "[search, setSearch]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 10,
+    "endLine": 10,
+    "owner": "ResourceManagement",
+    "name": "[editing, setEditing]",
+    "initial": "null",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 11,
+    "endLine": 11,
+    "owner": "ResourceManagement",
+    "name": "[remove, setRemove]",
+    "initial": "null",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 12,
+    "endLine": 12,
+    "owner": "ResourceManagement",
+    "name": "[view, setView]",
+    "initial": "null",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 13,
+    "endLine": 13,
+    "owner": "ResourceManagement",
+    "name": "[error, setError]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 55,
+    "endLine": 55,
+    "owner": "ReleaseReturn",
+    "name": "[tab, setTab]",
+    "initial": "'Release Equipment'",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 56,
+    "endLine": 56,
+    "owner": "ReleaseReturn",
+    "name": "[selection, setSelection]",
+    "initial": "null",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 57,
+    "endLine": 57,
+    "owner": "ReleaseReturn",
+    "name": "[error, setError]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 93,
+    "endLine": 93,
+    "owner": "AdminPage",
+    "name": "[editing, setEditing]",
+    "initial": "null",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 94,
+    "endLine": 94,
+    "owner": "AdminPage",
+    "name": "[search, setSearch]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 95,
+    "endLine": 95,
+    "owner": "AdminPage",
+    "name": "[message, setMessage]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 9,
+    "endLine": 9,
+    "owner": "RequestTable",
+    "name": "[type, setType]",
+    "initial": "equipmentOnly ? 'Equipment Requests' : 'Facility Requests'",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 10,
+    "endLine": 10,
+    "owner": "RequestTable",
+    "name": "[search, setSearch]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 11,
+    "endLine": 11,
+    "owner": "RequestTable",
+    "name": "[status, setStatus]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 12,
+    "endLine": 12,
+    "owner": "RequestTable",
+    "name": "[classification, setClassification]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 13,
+    "endLine": 13,
+    "owner": "RequestTable",
+    "name": "[date, setDate]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 14,
+    "endLine": 14,
+    "owner": "RequestTable",
+    "name": "[department, setDepartment]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 15,
+    "endLine": 15,
+    "owner": "RequestTable",
+    "name": "[facility, setFacility]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 106,
+    "endLine": 106,
+    "owner": "Reports",
+    "name": "[type, setType]",
+    "initial": "['Properties Personnel', 'GS Supervisor', 'ISSO Lights and Sounds Personnel'].includes(user.role) ? 'Equipment Request Reports' : 'Facility Request Reports'",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 107,
+    "endLine": 107,
+    "owner": "Reports",
+    "name": "[filters, setFilters]",
+    "initial": "{ search: '', status: '', from: '', to: '', after: '', before: '', department: '', resource: '' }",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 108,
+    "endLine": 108,
+    "owner": "Reports",
+    "name": "[showCharts, setShowCharts]",
+    "initial": "true",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 109,
+    "endLine": 109,
+    "owner": "Reports",
+    "name": "[message, setMessage]",
+    "initial": "''",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-ui.tsx",
+    "line": 64,
+    "endLine": 64,
+    "owner": "SignaturePreview",
+    "name": "[failed, setFailed]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-ui.tsx",
+    "line": 73,
+    "endLine": 73,
+    "owner": "SignDialog",
+    "name": "[show, setShow]",
+    "initial": "false",
+    "type": ""
+  },
+  {
+    "file": "src/space-pass-ui.tsx",
+    "line": 137,
+    "endLine": 137,
+    "owner": "DataTable",
+    "name": "[page, setPage]",
+    "initial": "1",
+    "type": ""
+  }
+]

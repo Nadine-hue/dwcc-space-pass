@@ -1,0 +1,523 @@
+.dwcc-notif-page {
+    --dwcc-green: #1B4D3E;
+    --dwcc-cream: #F8F9F4;
+    --dwcc-white: #FFFFFF;
+    --dwcc-border: #E2E8F0;
+    --dwcc-text: #1F2937;
+    --dwcc-muted: #64748B;
+    --dwcc-green-soft: #EAF4EE;
+    --dwcc-green-border: #C6DFCF;
+    --dwcc-amber: #A85D0A;
+    --dwcc-amber-soft: #FFF7E6;
+    --dwcc-amber-border: #F1D49A;
+    --dwcc-red: #B42318;
+    --dwcc-red-soft: #FEF2F2;
+    --dwcc-red-border: #FECACA;
+    --dwcc-space-1: 0.25rem;
+    --dwcc-space-2: 0.5rem;
+    --dwcc-space-3: 0.75rem;
+    --dwcc-space-4: 1rem;
+    --dwcc-space-5: 1.25rem;
+    --dwcc-space-6: 1.5rem;
+    --dwcc-radius-sm: 0.5rem;
+    --dwcc-radius-md: 0.75rem;
+    --dwcc-radius-lg: 1rem;
+    --dwcc-radius-pill: 9999px;
+    box-sizing: border-box;
+    max-width: 68rem;
+    margin-inline: auto;
+    color: var(--dwcc-text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+}
+
+.dwcc-notif-page *,
+.dwcc-notif-page *::before,
+.dwcc-notif-page *::after {
+    box-sizing: border-box;
+}
+
+.dwcc-notif-page .dwcc-notif-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--dwcc-space-5);
+    margin-bottom: var(--dwcc-space-5);
+}
+
+.dwcc-notif-page .dwcc-notif-heading {
+    min-width: 0;
+}
+
+.dwcc-notif-page .dwcc-notif-eyebrow {
+    margin: 0 0 var(--dwcc-space-1);
+    color: var(--dwcc-green);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.dwcc-notif-page .dwcc-notif-heading h1 {
+    margin: 0;
+    color: var(--dwcc-text);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+}
+
+.dwcc-notif-page .dwcc-notif-heading > p:last-child {
+    margin: var(--dwcc-space-2) 0 0;
+    color: var(--dwcc-muted);
+    font-size: 0.92rem;
+}
+
+.dwcc-notif-page .dwcc-notif-mark-all {
+    display: flex;
+    flex: 0 0 auto;
+}
+
+.dwcc-notif-page .dwcc-notif-alert {
+    margin-bottom: var(--dwcc-space-4);
+    border: 1px solid var(--dwcc-green-border);
+    border-radius: var(--dwcc-radius-sm);
+    padding: var(--dwcc-space-3) var(--dwcc-space-4);
+    background: var(--dwcc-green-soft);
+    color: var(--dwcc-green);
+    font-size: 0.88rem;
+}
+
+.dwcc-notif-page .dwcc-notif-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--dwcc-space-2);
+    margin-bottom: var(--dwcc-space-4);
+    border-bottom: 1px solid var(--dwcc-border);
+    padding-bottom: var(--dwcc-space-2);
+}
+
+.dwcc-notif-page .dwcc-notif-filter {
+    min-height: 2.4rem;
+    border: 1px solid transparent;
+    border-radius: var(--dwcc-radius-pill);
+    padding: 0.45rem 0.95rem;
+    background: transparent;
+    color: var(--dwcc-muted);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.dwcc-notif-page .dwcc-notif-filter:hover {
+    border-color: var(--dwcc-border);
+    background: var(--dwcc-white);
+    color: var(--dwcc-green);
+}
+
+.dwcc-notif-page .dwcc-notif-filter.is-active {
+    border-color: var(--dwcc-green);
+    background: var(--dwcc-green);
+    color: var(--dwcc-white);
+}
+
+.dwcc-notif-page .dwcc-notif-filter:focus-visible,
+.dwcc-notif-page .dwcc-notif-button:focus-visible {
+    outline: 3px solid var(--dwcc-green-border);
+    outline-offset: 2px;
+}
+
+.dwcc-notif-page .dwcc-notif-list {
+    display: grid;
+    gap: var(--dwcc-space-3);
+}
+
+.dwcc-notif-page .dwcc-notif-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--dwcc-space-3) var(--dwcc-space-5);
+    border: 1px solid var(--dwcc-border);
+    border-left: 4px solid transparent;
+    border-radius: var(--dwcc-radius-md);
+    padding: var(--dwcc-space-4) var(--dwcc-space-5);
+    background: #FAFBF8;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+
+.dwcc-notif-page .dwcc-notif-card.is-unread {
+    border-left-color: var(--dwcc-green);
+    background: var(--dwcc-white);
+}
+
+.dwcc-notif-page .dwcc-notif-card[hidden] {
+    display: none;
+}
+
+.dwcc-notif-page .dwcc-notif-main {
+    min-width: 0;
+}
+
+.dwcc-notif-page .dwcc-notif-title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--dwcc-space-2);
+}
+
+.dwcc-notif-page .dwcc-notif-title-row h2 {
+    min-width: 0;
+    margin: 0;
+    color: var(--dwcc-text);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.dwcc-notif-page .dwcc-notif-card.is-unread .dwcc-notif-title-row h2 {
+    color: var(--dwcc-green);
+}
+
+.dwcc-notif-page .dwcc-notif-unread-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex: 0 0 0.55rem;
+    border-radius: var(--dwcc-radius-pill);
+    background: var(--dwcc-green);
+}
+
+.dwcc-notif-page .dwcc-notif-message {
+    margin: var(--dwcc-space-2) 0;
+    color: var(--dwcc-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.dwcc-notif-page .dwcc-notif-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--dwcc-space-1) var(--dwcc-space-2);
+    margin: 0;
+    color: var(--dwcc-muted);
+    font-size: 0.76rem;
+}
+
+.dwcc-notif-page .dwcc-notif-meta > * + *::before {
+    margin-right: var(--dwcc-space-2);
+    color: #94A3B8;
+    content: "\2022";
+}
+
+.dwcc-notif-page .dwcc-notif-meta time {
+    white-space: nowrap;
+}
+
+.dwcc-notif-page .dwcc-notif-side {
+    display: flex;
+    min-width: 12rem;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--dwcc-space-3);
+}
+
+.dwcc-notif-page .dwcc-notif-statuses {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--dwcc-space-2);
+}
+
+.dwcc-notif-page .dwcc-notif-status {
+    display: inline-flex;
+    min-height: 1.7rem;
+    align-items: center;
+    border: 1px solid var(--dwcc-border);
+    border-radius: var(--dwcc-radius-pill);
+    padding: 0.2rem 0.65rem;
+    background: var(--dwcc-cream);
+    color: var(--dwcc-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.dwcc-notif-page .dwcc-notif-status--approved {
+    border-color: var(--dwcc-green-border);
+    background: var(--dwcc-green-soft);
+    color: var(--dwcc-green);
+}
+
+.dwcc-notif-page .dwcc-notif-status--pending,
+.dwcc-notif-page .dwcc-notif-status--action {
+    border-color: var(--dwcc-amber-border);
+    background: var(--dwcc-amber-soft);
+    color: var(--dwcc-amber);
+}
+
+.dwcc-notif-page .dwcc-notif-status--danger {
+    border-color: var(--dwcc-red-border);
+    background: var(--dwcc-red-soft);
+    color: var(--dwcc-red);
+}
+
+.dwcc-notif-page .dwcc-notif-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--dwcc-space-2);
+}
+
+.dwcc-notif-page .dwcc-notif-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.dwcc-notif-page .dwcc-notif-button {
+    display: inline-flex;
+    min-height: 2.15rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--dwcc-radius-sm);
+    padding: 0.4rem 0.7rem;
+    background: transparent;
+    color: var(--dwcc-green);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.77rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dwcc-notif-page .dwcc-notif-button--primary {
+    border-color: var(--dwcc-green);
+    background: var(--dwcc-green);
+    color: var(--dwcc-white);
+}
+
+.dwcc-notif-page .dwcc-notif-button--primary:hover {
+    border-color: #153B30;
+    background: #153B30;
+}
+
+.dwcc-notif-page .dwcc-notif-button--secondary {
+    border-color: var(--dwcc-green);
+    background: var(--dwcc-white);
+    color: var(--dwcc-green);
+}
+
+.dwcc-notif-page .dwcc-notif-button--secondary:hover {
+    background: var(--dwcc-green-soft);
+}
+
+.dwcc-notif-page .dwcc-notif-button--ghost {
+    color: var(--dwcc-muted);
+}
+
+.dwcc-notif-page .dwcc-notif-button--ghost:hover {
+    background: #F1F5F2;
+    color: var(--dwcc-green);
+}
+
+.dwcc-notif-page .dwcc-notif-extra {
+    grid-column: 1 / -1;
+    margin: 0;
+    border-top: 1px solid var(--dwcc-border);
+    padding-top: var(--dwcc-space-3);
+}
+
+.dwcc-notif-page .dwcc-notif-extra dt {
+    margin-bottom: var(--dwcc-space-1);
+    color: var(--dwcc-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.dwcc-notif-page .dwcc-notif-extra dd {
+    margin: 0;
+    color: var(--dwcc-text);
+    font-size: 0.84rem;
+}
+
+.dwcc-notif-page .dwcc-notif-rejection-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--dwcc-space-3);
+}
+
+.dwcc-notif-page .dwcc-notif-rejections h3 {
+    margin: 0 0 var(--dwcc-space-2);
+    color: var(--dwcc-text);
+    font-size: 0.86rem;
+}
+
+.dwcc-notif-page .dwcc-notif-rejection-list {
+    display: grid;
+    gap: var(--dwcc-space-2);
+}
+
+.dwcc-notif-page .dwcc-notif-rejection-item {
+    border: 1px solid var(--dwcc-border);
+    border-radius: var(--dwcc-radius-sm);
+    padding: var(--dwcc-space-3);
+    background: var(--dwcc-cream);
+}
+
+.dwcc-notif-page .dwcc-notif-rejection-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--dwcc-space-3);
+    color: var(--dwcc-text);
+    font-size: 0.82rem;
+}
+
+.dwcc-notif-page .dwcc-notif-rejection-heading span {
+    display: grid;
+    gap: var(--dwcc-space-1);
+}
+
+.dwcc-notif-page .dwcc-notif-rejection-heading small {
+    color: var(--dwcc-muted);
+    font-size: 0.74rem;
+}
+
+.dwcc-notif-page .dwcc-notif-rejection-item p {
+    display: grid;
+    gap: var(--dwcc-space-1);
+    margin: var(--dwcc-space-2) 0 0;
+    color: var(--dwcc-red);
+    font-size: 0.78rem;
+}
+
+.dwcc-notif-page .dwcc-notif-empty,
+.dwcc-notif-page .dwcc-notif-filter-empty {
+    border: 1px dashed var(--dwcc-border);
+    border-radius: var(--dwcc-radius-md);
+    padding: var(--dwcc-space-6);
+    background: var(--dwcc-white);
+    text-align: center;
+}
+
+.dwcc-notif-page .dwcc-notif-empty-icon {
+    display: inline-grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
+    border-radius: var(--dwcc-radius-pill);
+    background: var(--dwcc-green-soft);
+    color: var(--dwcc-green);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.dwcc-notif-page .dwcc-notif-empty h2 {
+    margin: var(--dwcc-space-2) 0 0;
+    color: var(--dwcc-text);
+    font-size: 0.95rem;
+}
+
+.dwcc-notif-page .dwcc-notif-empty p,
+.dwcc-notif-page .dwcc-notif-filter-empty {
+    color: var(--dwcc-muted);
+    font-size: 0.82rem;
+}
+
+.dwcc-notif-page .dwcc-notif-empty p {
+    margin: var(--dwcc-space-1) 0 0;
+}
+
+.dwcc-notif-page .dwcc-notif-filter-empty {
+    padding: var(--dwcc-space-4);
+}
+
+.dwcc-notif-page .dwcc-notif-filter-empty[hidden] {
+    display: none;
+}
+
+.dwcc-notif-page .dwcc-notif-pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--dwcc-space-5);
+}
+
+.dwcc-notif-page .dwcc-notif-pagination nav {
+    display: flex;
+    align-items: center;
+    gap: var(--dwcc-space-1);
+}
+
+.dwcc-notif-page .dwcc-notif-pagination nav a,
+.dwcc-notif-page .dwcc-notif-pagination nav span[aria-current="page"] span {
+    display: inline-flex;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--dwcc-border);
+    border-radius: var(--dwcc-radius-sm);
+    padding: 0 var(--dwcc-space-2);
+    background: var(--dwcc-white);
+    color: var(--dwcc-green);
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.dwcc-notif-page .dwcc-notif-pagination nav span[aria-current="page"] span {
+    border-color: var(--dwcc-green);
+    background: var(--dwcc-green);
+    color: var(--dwcc-white);
+}
+
+@media (max-width: 48rem) {
+    .dwcc-notif-page .dwcc-notif-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: var(--dwcc-space-3);
+    }
+
+    .dwcc-notif-page .dwcc-notif-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dwcc-notif-page .dwcc-notif-side {
+        min-width: 0;
+        align-items: flex-start;
+    }
+
+    .dwcc-notif-page .dwcc-notif-statuses,
+    .dwcc-notif-page .dwcc-notif-actions {
+        justify-content: flex-start;
+    }
+
+    .dwcc-notif-page .dwcc-notif-rejection-meta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 32rem) {
+    .dwcc-notif-page .dwcc-notif-card {
+        padding: var(--dwcc-space-3);
+    }
+
+    .dwcc-notif-page .dwcc-notif-actions {
+        width: 100%;
+    }
+
+    .dwcc-notif-page .dwcc-notif-actions form,
+    .dwcc-notif-page .dwcc-notif-actions > a {
+        width: auto;
+    }
+
+    .dwcc-notif-page .dwcc-notif-meta {
+        gap: var(--dwcc-space-1);
+    }
+}

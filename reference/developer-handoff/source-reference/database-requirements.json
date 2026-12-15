@@ -1,0 +1,218 @@
+{
+  "status": "PROVISIONAL — not approved ERD/DDL",
+  "authority": "Owner Option A/current source; reconcile with updated approved schema once supplied",
+  "entities": [
+    {
+      "concept": "Department",
+      "source": "src/space-pass-model.ts:7–10",
+      "attributes": "id PK BIGINT/UUID per target convention; name VARCHAR(255) unique; active BOOLEAN if existing schema supports it",
+      "relationships": "1:N users, 1:N personnel assignments, 1:N request snapshots; retain eight exact names.",
+      "integrity": "Unique name; never hardcode unrelated extra departments.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "Role",
+      "source": "src/space-pass-model.ts:1–5",
+      "attributes": "id PK; name VARCHAR(100) unique; optional code VARCHAR(100) unique",
+      "relationships": "1:N User; exactly one assigned role per User.",
+      "integrity": "Exactly 11 existing names; role page is read-only directory, not arbitrary permission editor.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "Office",
+      "source": "src/space-pass-model.ts:39,75–99",
+      "attributes": "id PK; name VARCHAR(150) unique; manager_role_id FK Role",
+      "relationships": "1:N Resources; owner role maps to one of five existing offices.",
+      "integrity": "Do not confuse office with department. No new offices implied.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "User",
+      "source": "User type; space-pass-account.tsx; AdminPage",
+      "attributes": "id PK; name VARCHAR(255); institutional_email VARCHAR(255) unique normalized; password VARCHAR(255) hash; role_id FK; department_id FK nullable for office users; office_id FK nullable; active BOOLEAN; email_verified_at DATETIME nullable; created_at/updated_at; remember_token if framework uses it",
+      "relationships": "N:1 role, department or office;1:N requests/signature versions/approval events/notifications.",
+      "integrity": "Source department overloads office string; normalize provisionally. Public Student only. No role/department self-assignment.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "PersonnelAssignment",
+      "source": "AdminPage; approvalProgress",
+      "attributes": "id PK; department_id FK; role_id FK (Adviser/Dean); user_id FK; active BOOLEAN; assigned_by FK User; starts_at/ends_at DATETIME nullable",
+      "relationships": "N:1 Department and User; one active assignment per department+Adviser or Dean.",
+      "integrity": "Proposed dedicated relation; existing schema may encode directly in User. Enforce every activate/edit/create path, not only UI. MySQL partial unique index must not be assumed available; lock parent department row and use suitable approved constraint design.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "Resource",
+      "source": "Resource type; initialResources",
+      "attributes": "id PK; name VARCHAR(255); office_id FK; kind VARCHAR(20) Facility/Equipment/Service; category VARCHAR(255); total_quantity INT UNSIGNED; unavailable_quantity INT UNSIGNED; active BOOLEAN; capacity INT UNSIGNED nullable; description TEXT; created_at/updated_at",
+      "relationships": "N:1 owner Office; 1:N request items, facility requests, service requests, incidents.",
+      "integrity": "Equipment total>=borrowed+reserved+unavailable; Facility total1; Service no physical stock. IDs in source strings are fixtures, not mandatory SQL IDs.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "ReservationRequest",
+      "source": "RecordRequest type",
+      "attributes": "id PK; public_reference VARCHAR(100) unique; type VARCHAR(20); requester_id FK User; requester_name/role/department snapshot strings or approved snapshot structure; department_id FK; facility_id FK Resource nullable; location_text VARCHAR(255) nullable; service_id FK Resource nullable; title VARCHAR(255); classification VARCHAR(20); purpose TEXT; organization/remarks TEXT nullable; starts_at/ends_at DATETIME; applied_on DATE; status VARCHAR(40); parent_request_id FK self nullable; linked_request_id FK self nullable if approved; cancellation/rejection/revision TEXT nullable; rejecting_role_id FK nullable; priority BOOLEAN; schedule_kind VARCHAR(40) nullable; lock_version INT; timestamps",
+      "relationships": "1:N items/documents/approvals/appeals/events; Facility parent has0..1 linked Equipment child; N:1 requester/facility/service.",
+      "integrity": "Exactly11 canonical statuses; no dangling/cyclic links; one canonical inventory owner per linked pair. Source remarks stores organization/action text ambiguously; separate only with schema review.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "RequestItem",
+      "source": "Item type; stock; ReleaseReturn",
+      "attributes": "id PK; request_id FK; resource_id FK; requested_quantity INT UNSIGNED; released_quantity INT UNSIGNED; returned_quantity INT UNSIGNED; lost_quantity INT UNSIGNED default0; latest_condition VARCHAR(40) nullable",
+      "relationships": "N:1 canonical request/resource; optionally source child document mirrors via read model, not duplicate allocation.",
+      "integrity": "Unique canonical(request_id,resource_id); integer>0 requested;0<=released<=requested;0<=returned+lost<=released; derive or consistently maintain cumulative fields.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "RequestDocument",
+      "source": "requestRows/formTitle/signingDocuments; attachments",
+      "attributes": "id PK; request_id FK; kind VARCHAR(50) main/LOI/floorPlan/linkedEquipment; current_version_id FK DocumentVersion nullable; title VARCHAR(255)",
+      "relationships": "1:N immutable DocumentVersion; linked LOI shared by relation, not double upload.",
+      "integrity": "Document identity separate from request status; no fabricated official paper layout.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "DocumentVersion",
+      "source": "Production integrity requirement; no source version field",
+      "attributes": "id PK; document_id FK; version_number INT UNSIGNED; content_snapshot JSON or private object reference; content_sha256 CHAR(64); created_by FK User; created_at DATETIME; superseded_at nullable",
+      "relationships": "N:1 document;1:N consent/signature/approval document bindings.",
+      "integrity": "Unique(document_id,version_number); immutable original content/hash; invalidation policy remains ISS-012/020; hash canonical payload/PDF, not mutable UI rendering alone.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "Attachment",
+      "source": "loiData/floorPlanData; upload()",
+      "attributes": "id PK; owner_id FK User; document_version_id FK nullable; storage_disk/path VARCHAR; original_name VARCHAR(255); detected_mime VARCHAR(100); byte_size BIGINT UNSIGNED; sha256 CHAR(64); uploaded_at DATETIME",
+      "relationships": "N:1 owner/document version; referenced by LOI/floor plan/signature versions as approved.",
+      "integrity": "Private nonexecutable storage; random names, MIME/content/size checks; authorized read. No base64 payload dumped into public HTML or localStorage as production data.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "SignatureVersion",
+      "source": "signatures map; AccountSettings",
+      "attributes": "id PK; user_id FK; attachment_id FK or private asset reference; image_sha256 CHAR(64); version_number INT; uploaded_at DATETIME; superseded_at nullable",
+      "relationships": "N:1 user;1:N signature actions/doc bindings.",
+      "integrity": "Image replacement never mutates old signed evidence. PNG/JPEG<=250KiB baseline. Acceptability of consent without image unresolved; never store demo fallback as proof.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "ElectronicApproval",
+      "source": "Approval type; approvalKey/currentStage",
+      "attributes": "id PK; request_id FK; stage_key VARCHAR(80); signer_user_id FK; role_id FK; role/name/department snapshots; decision VARCHAR(40) or separate event type; remarks TEXT nullable; signed_action_id FK; document/version bindings; occurred_at DATETIME; request_lock_version INT",
+      "relationships": "N:1 request and actor;1:N signed document bindings; unique accepted stage/role/version event according to route.",
+      "integrity": "Either stage accepts one qualifying role, parallel all owners. Do not destructively overwrite previous approvals; adviser self-endorsement separately audited even when pre-recorded.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "SignatureAction",
+      "source": "SignDialog and per-document records",
+      "attributes": "id PK; actor_user_id FK; action_type VARCHAR(50); consent_text_version VARCHAR(100); consent_snapshot TEXT; confirmed_at DATETIME; reauthenticated_at DATETIME; idempotency_key VARCHAR(128); request_version INT; outcome VARCHAR(40); optional context JSON under approved privacy policy",
+      "relationships": "1:N SignedDocument; N:1 actor; linked request/approval/event.",
+      "integrity": "Store password verification result/time, not plaintext/current password/hash copy. No login-implied consent. Institutional legal/retention/metadata policy provisional.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "SignedDocument",
+      "source": "Approval.documentSignatures/signingDocuments",
+      "attributes": "id PK; signature_action_id FK; document_version_id FK; signature_version_id FK nullable pending accepted evidence policy; document_sha256 CHAR(64); signer identity snapshot; signed_at DATETIME",
+      "relationships": "N:1 action/document version/signature version.",
+      "integrity": "Separate Facility/LOI/linked Equipment bindings, including owner item scope; immutable hash/name/time; stable evidence after profile changes.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "Appeal",
+      "source": "Appeal type; confirmReason",
+      "attributes": "id PK; request_id FK; submitted_by FK User; reason TEXT; submitted_at DATETIME; status VARCHAR(40) Pending/Revision Authorized/Denied; resolution TEXT nullable; reviewed_by FK User nullable; reviewing_role_id FK; resolved_at nullable",
+      "relationships": "N:1 request; requesting owner and rejecting-role reviewer.",
+      "integrity": "Preserve all attempts/resolutions rather than replacing last item; editing stays locked until revision authorized.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "EquipmentMovement",
+      "source": "ReleaseReturn cumulative updates; production ledger recommendation",
+      "attributes": "id PK; request_item_id FK; actor_id FK; type VARCHAR(30) release/return/loss; quantity INT UNSIGNED; condition VARCHAR(30); remarks TEXT; occurred_at DATETIME; idempotency_key VARCHAR(128)",
+      "relationships": "N:1 request item;1:0..1 related incident.",
+      "integrity": "Append-only movement with positive quantity and locked remainder; reconcile cumulative Item values. No fines/payment entities.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "EquipmentIncident",
+      "source": "Incident type; onIncident",
+      "attributes": "id PK; request_id FK; request_item_id FK if approved; resource_id FK; movement_id FK nullable; quantity INT UNSIGNED; type VARCHAR(30) Damaged/Lost; details TEXT; personnel_id FK User; occurred_at DATETIME",
+      "relationships": "N:1 resource/request/actor/movement.",
+      "integrity": "Incident plus unavailable balance update in one transaction, never count Lost as returned. Repair/recovery workflow undefined, not invented.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "ScheduleBlock",
+      "source": "RecordRequest.scheduleKind; priority form",
+      "attributes": "Represent in ReservationRequest as source does OR approved separate linked entity, not both counted: kind Institutional priority/Unavailable; facility FK; start/end; title; reason/authority; actor FK; created_at",
+      "relationships": "N:1 facility and actor.",
+      "integrity": "Same facility lock/conflict rule; active owned resource; no priority displacement. External booking origin/coverage not implemented and remains open.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "Notification",
+      "source": "Notification type; markRead",
+      "attributes": "id PK; recipient_user_id FK or approved role-target expansion; source_request_id FK nullable; title VARCHAR(255); body TEXT; event_type VARCHAR; created_at; read_at nullable; delivery_channel/status/error as provider approved",
+      "relationships": "N:1 recipient/request/event; role-only source messages expanded without cross-record leakage.",
+      "integrity": "Do not mark push/email delivered from mere local record; in-system read state per real account; duplicate generation idempotent.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "AuditEvent",
+      "source": "Log type; mutate; security requirement",
+      "attributes": "id PK; actor_id FK User nullable only system job; actor_role/department snapshot; action VARCHAR(100); request/resource/user reference under approved polymorphic/concrete relation; outcome; reason/details TEXT or JSON; occurred_at DATETIME; correlation/idempotency ID; before/after version/hash references",
+      "relationships": "N:1 actor and referenced domain operation; append-only.",
+      "integrity": "Server timestamps/identity, least-privilege read/write, retention/tamper-evidence policy; no secrets/passwords/raw tokens.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "Setting/Preference",
+      "source": "DemoState.settings; SystemSettings/Profile",
+      "attributes": "id PK or key VARCHAR unique; owner_user_id FK nullable for system values; key/value typed JSON/string; updated_by FK; timestamps",
+      "relationships": "User notification preference vs institutional/system config distinctly scoped.",
+      "integrity": "Do not store API secrets in public settings values. Only current editable keys plus approved provider configuration; readonly disconnected fields not editable credentials.",
+      "status": "PROVISIONAL"
+    },
+    {
+      "concept": "IdempotencyRecord",
+      "source": "Missing prototype concurrency safeguard",
+      "attributes": "key PK or unique(actor,operation,key); request_fingerprint CHAR(64); response/result reference; status; created_at/expires_at",
+      "relationships": "N:1 actor; references committed domain operation.",
+      "integrity": "PROPOSED technical safeguard; exact retention/implementation target-dependent; repeated signing/submission/movement cannot duplicate effects.",
+      "status": "PROVISIONAL"
+    }
+  ],
+  "canonicalStatuses": [
+    "Draft",
+    "Submitted",
+    "Pending Approval",
+    "Approved",
+    "Returned for Revision",
+    "Rejected",
+    "Appeal Pending",
+    "Cancelled",
+    "Revoked",
+    "Expired",
+    "Completed"
+  ],
+  "relatedIssues": [
+    "ISS-003",
+    "ISS-005",
+    "ISS-006",
+    "ISS-007",
+    "ISS-009",
+    "ISS-010",
+    "ISS-011",
+    "ISS-012",
+    "ISS-014",
+    "ISS-015",
+    "ISS-017",
+    "ISS-018",
+    "ISS-020"
+  ]
+}

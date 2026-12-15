@@ -1,0 +1,83 @@
+name: UI or functional test defect
+description: Report a reproducible UI issue or functional regression without sharing private data.
+title: "[Test defect]: "
+body:
+  - type: input
+    id: tester
+    attributes:
+      label: Tester
+      description: Name or group role of the tester.
+    validations:
+      required: true
+  - type: input
+    id: branch_commit
+    attributes:
+      label: Tested branch and commit
+      placeholder: ui/joana-redesign / short commit hash
+    validations:
+      required: true
+  - type: input
+    id: role
+    attributes:
+      label: User role
+      placeholder: Student, Adviser, System Administrator, etc.
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Page or module
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device, viewport, and browser
+      placeholder: Laptop, 1366 × 768, Chrome
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: Use sanitized test data. Do not include credentials, personal records, or private uploaded files.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical — security issue, data loss, or system unavailable
+        - High — existing functionality is broken
+        - Medium — usability or responsive layout problem
+        - Low — minor visual inconsistency
+    validations:
+      required: true
+  - type: dropdown
+    id: preexisting
+    attributes:
+      label: Did this occur before the UI update?
+      options:
+        - Unknown
+        - Yes
+        - No
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized screenshot or recording
+      description: Do not attach .env files, passwords, tokens, mail logs, private documents, signatures, or unredacted account data.

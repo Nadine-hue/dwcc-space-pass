@@ -1,0 +1,1650 @@
+[
+  {
+    "file": "src/App.tsx",
+    "line": 60,
+    "endLine": 62,
+    "owner": "RequestDates",
+    "tag": "input",
+    "attributes": [
+      "name=\"date\"",
+      "type=\"date\"",
+      "required",
+      "min={today}",
+      "value={startDate}",
+      "onChange={e => { setStartDate(e.target.value); if (endDate && endDate < e.target.value) setEndDate(''); }}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 65,
+    "endLine": 66,
+    "owner": "RequestDates",
+    "tag": "input",
+    "attributes": [
+      "name=\"endDate\"",
+      "type=\"date\"",
+      "required",
+      "min={startDate || today}",
+      "value={endDate}",
+      "onChange={e => setEndDate(e.target.value)}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 231,
+    "endLine": 231,
+    "owner": "CalendarView",
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "checked={enabledVenues.includes(item)}",
+      "onChange={event => setEnabledVenues(previous => event.target.checked ? [...previous, item] : previous.filter(venue => venue !== item))}",
+      "className=\"h-4 w-4 accent-[#285e45]\""
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 451,
+    "endLine": 451,
+    "owner": "RequestSummaryList",
+    "tag": "input",
+    "attributes": [
+      "type=\"search\"",
+      "value={filters.search}",
+      "onChange={e => setFilter('search', e.target.value)}",
+      "placeholder=\"Activity, venue, contact, equipment…\"",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 452,
+    "endLine": 452,
+    "owner": "RequestSummaryList",
+    "tag": "select",
+    "attributes": [
+      "value={filters.status}",
+      "onChange={e => setFilter('status', e.target.value)}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 453,
+    "endLine": 453,
+    "owner": "RequestSummaryList",
+    "tag": "input",
+    "attributes": [
+      "type=\"date\"",
+      "value={filters.from}",
+      "onChange={e => setFilter('from', e.target.value)}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 454,
+    "endLine": 454,
+    "owner": "RequestSummaryList",
+    "tag": "input",
+    "attributes": [
+      "type=\"date\"",
+      "min={filters.from || undefined}",
+      "value={filters.to}",
+      "onChange={e => setFilter('to', e.target.value)}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 455,
+    "endLine": 455,
+    "owner": "RequestSummaryList",
+    "tag": "input",
+    "attributes": [
+      "type=\"time\"",
+      "value={filters.after}",
+      "onChange={e => setFilter('after', e.target.value)}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 456,
+    "endLine": 456,
+    "owner": "RequestSummaryList",
+    "tag": "input",
+    "attributes": [
+      "type=\"time\"",
+      "min={filters.after || undefined}",
+      "value={filters.before}",
+      "onChange={e => setFilter('before', e.target.value)}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 534,
+    "endLine": 534,
+    "owner": "RequestDetails",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "value={activityName}",
+      "onChange={e => update({ name: e.target.value })}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 536,
+    "endLine": 536,
+    "owner": "RequestDetails",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "value={draft.venue}",
+      "onChange={e => update({ venue: e.target.value })}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 537,
+    "endLine": 537,
+    "owner": "RequestDetails",
+    "tag": "select",
+    "attributes": [
+      "value={draft.venue}",
+      "onChange={e => update({ venue: e.target.value })}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 538,
+    "endLine": 538,
+    "owner": "RequestDetails",
+    "tag": "input",
+    "attributes": [
+      "type=\"date\"",
+      "required",
+      "value={draft.date}",
+      "onChange={e => update({ date: e.target.value })}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 539,
+    "endLine": 539,
+    "owner": "RequestDetails",
+    "tag": "input",
+    "attributes": [
+      "type=\"date\"",
+      "required",
+      "min={draft.date}",
+      "value={draft.endDate}",
+      "onChange={e => update({ endDate: e.target.value })}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 540,
+    "endLine": 540,
+    "owner": "RequestDetails",
+    "tag": "input",
+    "attributes": [
+      "type=\"time\"",
+      "required",
+      "value={start}",
+      "onChange={e => update({ time: `${e.target.value} – ${end}` })}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 541,
+    "endLine": 541,
+    "owner": "RequestDetails",
+    "tag": "input",
+    "attributes": [
+      "type=\"time\"",
+      "required",
+      "value={end}",
+      "onChange={e => update({ time: `${start} – ${e.target.value}` })}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 542,
+    "endLine": 542,
+    "owner": "RequestDetails",
+    "tag": "input",
+    "attributes": [
+      "value={draft.contact || ''}",
+      "onChange={e => update({ contact: e.target.value })}",
+      "className={input}",
+      "placeholder=\"Not previously recorded\""
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 543,
+    "endLine": 543,
+    "owner": "RequestDetails",
+    "tag": "input",
+    "attributes": [
+      "type=\"number\"",
+      "min=\"1\"",
+      "max=\"500\"",
+      "value={draft.participants || ''}",
+      "onChange={e => update({ participants: Number(e.target.value) || undefined })}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 544,
+    "endLine": 544,
+    "owner": "RequestDetails",
+    "tag": "textarea",
+    "attributes": [
+      "rows={3}",
+      "value={draft.purpose || ''}",
+      "onChange={e => update({ purpose: e.target.value })}",
+      "className={`${input} py-3`}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 545,
+    "endLine": 545,
+    "owner": "RequestDetails",
+    "tag": "input",
+    "attributes": [
+      "type=\"number\"",
+      "min=\"0\"",
+      "max={item.limit}",
+      "step=\"1\"",
+      "required",
+      "value={draft.equipment?.find(entry => entry.name === item.name)?.quantity || 0}",
+      "onChange={e => update({ equipment: [...(draft.equipment || []).filter(entry => entry.name !== item.name), { name: item.name, quantity: Number(e.target.value) }] })}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 593,
+    "endLine": 595,
+    "owner": "EquipmentRequestForm",
+    "tag": "input",
+    "attributes": [
+      "type=\"number\"",
+      "min=\"0\"",
+      "max={item.limit}",
+      "step=\"1\"",
+      "value={quantity}",
+      "onChange={e => { setQuantities(previous => ({ ...previous, [item.name]: Number(e.target.value) })); setError(''); }}",
+      "className={`${input} max-w-20 text-center`}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 608,
+    "endLine": 608,
+    "owner": "EquipmentRequestForm",
+    "tag": "input",
+    "attributes": [
+      "name=\"activity\"",
+      "required",
+      "placeholder=\"e.g. Student Assembly\"",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 609,
+    "endLine": 609,
+    "owner": "EquipmentRequestForm",
+    "tag": "input",
+    "attributes": [
+      "name=\"location\"",
+      "required",
+      "placeholder=\"e.g. AVR or Room 204\"",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 612,
+    "endLine": 612,
+    "owner": "EquipmentRequestForm",
+    "tag": "input",
+    "attributes": [
+      "name=\"start\"",
+      "type=\"time\"",
+      "required",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 613,
+    "endLine": 613,
+    "owner": "EquipmentRequestForm",
+    "tag": "input",
+    "attributes": [
+      "name=\"end\"",
+      "type=\"time\"",
+      "required",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 615,
+    "endLine": 615,
+    "owner": "EquipmentRequestForm",
+    "tag": "input",
+    "attributes": [
+      "name=\"contact\"",
+      "required",
+      "placeholder=\"Full name and phone or school email\"",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 616,
+    "endLine": 616,
+    "owner": "EquipmentRequestForm",
+    "tag": "textarea",
+    "attributes": [
+      "name=\"purpose\"",
+      "required",
+      "rows={3}",
+      "placeholder=\"How will the equipment be used?\"",
+      "className={`${input} py-3`}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 617,
+    "endLine": 617,
+    "owner": "EquipmentRequestForm",
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "required",
+      "className=\"mt-1 h-4 w-4 shrink-0 accent-[#285e45]\""
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 701,
+    "endLine": 701,
+    "owner": "App",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "autoComplete=\"given-name\"",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 701,
+    "endLine": 701,
+    "owner": "App",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "autoComplete=\"family-name\"",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 702,
+    "endLine": 702,
+    "owner": "App",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "type=\"email\"",
+      "autoComplete=\"email\"",
+      "placeholder=\"name@school.edu\"",
+      "value={email}",
+      "onChange={e => setEmail(e.target.value)}",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 703,
+    "endLine": 703,
+    "owner": "App",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "minLength={8}",
+      "name=\"password\"",
+      "type={showPassword ? 'text' : 'password'}",
+      "autoComplete={screen === 'Login' ? 'current-password' : 'new-password'}",
+      "placeholder=\"Enter your password\"",
+      "className={`${input} pr-16`}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 704,
+    "endLine": 704,
+    "owner": "App",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "minLength={8}",
+      "type=\"password\"",
+      "autoComplete=\"new-password\"",
+      "placeholder=\"Confirm your password\"",
+      "className={input}",
+      "onInput={e => { const target = e.currentTarget; const password = target.form?.elements.namedItem('password') as HTMLInputElement; target.setCustomValidity(password.value === target.value ? '' : 'Passwords must match.'); }}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 704,
+    "endLine": 704,
+    "owner": "App",
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\""
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 728,
+    "endLine": 728,
+    "owner": "App",
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Search requests\"",
+      "placeholder=\"Search\"",
+      "value={search}",
+      "onChange={e => setSearch(e.target.value)}",
+      "className=\"min-h-11 w-36 bg-transparent text-sm outline-none\""
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 779,
+    "endLine": 779,
+    "owner": "App",
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Filter by status\"",
+      "value={status}",
+      "onChange={e => setStatus(e.target.value)}",
+      "className=\"min-h-11 rounded-lg border border-[#bdcbbf] px-3 text-sm\""
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 787,
+    "endLine": 787,
+    "owner": "App",
+    "tag": "input",
+    "attributes": [
+      "name=\"activity\"",
+      "required",
+      "placeholder=\"e.g. Student Leadership Forum\"",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 787,
+    "endLine": 787,
+    "owner": "App",
+    "tag": "select",
+    "attributes": [
+      "name=\"venue\"",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 787,
+    "endLine": 787,
+    "owner": "App",
+    "tag": "input",
+    "attributes": [
+      "type=\"time\"",
+      "name=\"start\"",
+      "required",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 787,
+    "endLine": 787,
+    "owner": "App",
+    "tag": "input",
+    "attributes": [
+      "type=\"time\"",
+      "name=\"end\"",
+      "required",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 787,
+    "endLine": 787,
+    "owner": "App",
+    "tag": "input",
+    "attributes": [
+      "name=\"contact\"",
+      "required",
+      "placeholder=\"Full name\"",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 787,
+    "endLine": 787,
+    "owner": "App",
+    "tag": "input",
+    "attributes": [
+      "name=\"participants\"",
+      "type=\"number\"",
+      "min=\"1\"",
+      "max=\"500\"",
+      "required",
+      "placeholder=\"Number of participants\"",
+      "className={input}"
+    ]
+  },
+  {
+    "file": "src/App.tsx",
+    "line": 787,
+    "endLine": 787,
+    "owner": "App",
+    "tag": "textarea",
+    "attributes": [
+      "name=\"purpose\"",
+      "required",
+      "rows={3}",
+      "className={`${input} py-3`}",
+      "placeholder=\"Tell us about your activity\""
+    ]
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 189,
+    "endLine": 189,
+    "owner": "calendar",
+    "tag": "select",
+    "attributes": [
+      "value={calendarStatus}",
+      "onChange={event => setCalendarStatus(event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 274,
+    "endLine": 274,
+    "owner": "SpacePass",
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Preview one assigned demo role\"",
+      "value={role}",
+      "onChange={event => enterRole(event.target.value as Role)}",
+      "className={`${fieldClass} max-w-60`}"
+    ]
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 279,
+    "endLine": 279,
+    "owner": "SpacePass",
+    "tag": "select",
+    "attributes": [
+      "value={demoState}",
+      "onChange={event => setDemoState(event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 299,
+    "endLine": 299,
+    "owner": "SpacePass",
+    "tag": "select",
+    "attributes": [
+      "name=\"kind\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 300,
+    "endLine": 300,
+    "owner": "SpacePass",
+    "tag": "input",
+    "attributes": [
+      "name=\"title\"",
+      "required",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 301,
+    "endLine": 301,
+    "owner": "SpacePass",
+    "tag": "select",
+    "attributes": [
+      "name=\"facility\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 302,
+    "endLine": 302,
+    "owner": "SpacePass",
+    "tag": "input",
+    "attributes": [
+      "type=\"datetime-local\"",
+      "name=\"start\"",
+      "required",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 302,
+    "endLine": 302,
+    "owner": "SpacePass",
+    "tag": "input",
+    "attributes": [
+      "type=\"datetime-local\"",
+      "name=\"end\"",
+      "required",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/SpacePass.tsx",
+    "line": 303,
+    "endLine": 303,
+    "owner": "SpacePass",
+    "tag": "textarea",
+    "attributes": [
+      "name=\"purpose\"",
+      "required",
+      "className={fieldClass}",
+      "rows={3}"
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 36,
+    "endLine": 36,
+    "owner": "PublicPages",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "name=\"first\"",
+      "autoComplete=\"given-name\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 36,
+    "endLine": 36,
+    "owner": "PublicPages",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "name=\"last\"",
+      "autoComplete=\"family-name\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 36,
+    "endLine": 36,
+    "owner": "PublicPages",
+    "tag": "select",
+    "attributes": [
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 37,
+    "endLine": 37,
+    "owner": "PublicPages",
+    "tag": "input",
+    "attributes": [
+      "type=\"email\"",
+      "required",
+      "value={email}",
+      "onChange={event => setEmail(event.target.value)}",
+      "placeholder=\"name@dwcc.edu.ph\"",
+      "autoComplete=\"email\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 38,
+    "endLine": 38,
+    "owner": "PublicPages",
+    "tag": "input",
+    "attributes": [
+      "type={show ? 'text' : 'password'}",
+      "name=\"password\"",
+      "required",
+      "minLength={8}",
+      "autoComplete=\"off\"",
+      "className={fieldClass}",
+      "placeholder=\"At least 8 characters\""
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 39,
+    "endLine": 39,
+    "owner": "PublicPages",
+    "tag": "input",
+    "attributes": [
+      "name=\"confirm\"",
+      "type={show ? 'text' : 'password'}",
+      "minLength={8}",
+      "required",
+      "autoComplete=\"off\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 60,
+    "endLine": 64,
+    "owner": "AccountSettings",
+    "tag": "input",
+    "attributes": [
+      "type=\"file\"",
+      "accept=\"image/png,image/jpeg\"",
+      "className={fieldClass}",
+      "onChange={event => {\n          const file = event.target.files?.[0]; if (!file) return;\n          if (!['image/png', 'image/jpeg'].includes(file.type) || file.size > 250 * 1024) { setError('Choose a PNG or JPG no larger than 250 KB.'); return; }\n          const reader = new FileReader(); reader.onload = () => { onSignature(String(reader.result)); setMessage('Signature preview saved locally. It will only be applied after explicit consent.'); setError(''); }; reader.onerror = () => setError('Unable to read that image. Try again.'); reader.readAsDataURL(file);\n        }}"
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 74,
+    "endLine": 74,
+    "owner": "AccountSettings",
+    "tag": "input",
+    "attributes": [
+      "type={show ? 'text' : 'password'}",
+      "name={['current', 'next', 'confirm'][index]}",
+      "required",
+      "minLength={index ? 8 : 4}",
+      "autoComplete=\"off\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 81,
+    "endLine": 81,
+    "owner": "AccountSettings",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "name=\"name\"",
+      "defaultValue={user.name}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 81,
+    "endLine": 81,
+    "owner": "AccountSettings",
+    "tag": "input",
+    "attributes": [
+      "readOnly",
+      "value={user.email}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 82,
+    "endLine": 82,
+    "owner": "AccountSettings",
+    "tag": "input",
+    "attributes": [
+      "readOnly",
+      "value={user.role}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 82,
+    "endLine": 82,
+    "owner": "AccountSettings",
+    "tag": "input",
+    "attributes": [
+      "readOnly",
+      "value={user.department}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-account.tsx",
+    "line": 83,
+    "endLine": 83,
+    "owner": "AccountSettings",
+    "tag": "input",
+    "attributes": [
+      "name=\"push\"",
+      "type=\"checkbox\"",
+      "defaultChecked={state.settings[`push-${user.id}`] !== 'disabled'}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 13,
+    "endLine": 13,
+    "owner": "EquipmentPicker",
+    "tag": "input",
+    "attributes": [
+      "value={search}",
+      "onChange={event => setSearch(event.target.value)}",
+      "className={fieldClass}",
+      "placeholder=\"Equipment name or category\""
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 14,
+    "endLine": 14,
+    "owner": "EquipmentPicker",
+    "tag": "select",
+    "attributes": [
+      "value={office}",
+      "onChange={event => setOffice(event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 20,
+    "endLine": 20,
+    "owner": "EquipmentPicker",
+    "tag": "input",
+    "attributes": [
+      "aria-label={`Requested quantity for ${resource.name}`}",
+      "type=\"number\"",
+      "min={0}",
+      "max={available}",
+      "step={1}",
+      "value={items.find(item => item.resourceId === resource.id)?.quantity || 0}",
+      "onChange={event => onChange([...items.filter(item => item.resourceId !== resource.id), { resourceId: resource.id, quantity: Number(event.target.value), released: 0, returned: 0 }].filter(item => item.quantity > 0))}",
+      "className={`${fieldClass} max-w-24`}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 86,
+    "endLine": 86,
+    "owner": "RequestForm",
+    "tag": "input",
+    "attributes": [
+      "readOnly",
+      "value={`${user.name} · ${user.email}`}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 87,
+    "endLine": 87,
+    "owner": "RequestForm",
+    "tag": "input",
+    "attributes": [
+      "readOnly",
+      "value={user.department}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 88,
+    "endLine": 88,
+    "owner": "RequestForm",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "value={request.title}",
+      "onChange={event => update({ title: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 89,
+    "endLine": 89,
+    "owner": "RequestForm",
+    "tag": "input",
+    "attributes": [
+      "value={request.remarks || ''}",
+      "onChange={event => update({ remarks: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 90,
+    "endLine": 90,
+    "owner": "RequestForm",
+    "tag": "input",
+    "attributes": [
+      "type=\"datetime-local\"",
+      "required",
+      "value={request.start}",
+      "onChange={event => update({ start: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 91,
+    "endLine": 91,
+    "owner": "RequestForm",
+    "tag": "input",
+    "attributes": [
+      "type=\"datetime-local\"",
+      "required",
+      "min={request.start}",
+      "value={request.end}",
+      "onChange={event => update({ end: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 93,
+    "endLine": 93,
+    "owner": "RequestForm",
+    "tag": "select",
+    "attributes": [
+      "value={request.facilityId}",
+      "onChange={event => update({ facilityId: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 97,
+    "endLine": 97,
+    "owner": "RequestForm",
+    "tag": "select",
+    "attributes": [
+      "value={request.classification}",
+      "onChange={event => update({ classification: event.target.value as RecordRequest['classification'] })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 98,
+    "endLine": 98,
+    "owner": "RequestForm",
+    "tag": "select",
+    "attributes": [
+      "required",
+      "value={request.serviceId || ''}",
+      "onChange={event => update({ serviceId: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 98,
+    "endLine": 98,
+    "owner": "RequestForm",
+    "tag": "input",
+    "attributes": [
+      "value={request.facilityId}",
+      "onChange={event => update({ facilityId: event.target.value })}",
+      "placeholder=\"Room / facility name\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 99,
+    "endLine": 99,
+    "owner": "RequestForm",
+    "tag": "textarea",
+    "attributes": [
+      "required",
+      "rows={4}",
+      "value={request.purpose}",
+      "onChange={event => update({ purpose: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 104,
+    "endLine": 104,
+    "owner": "RequestForm",
+    "tag": "input",
+    "attributes": [
+      "required={!request.loi}",
+      "type=\"file\"",
+      "accept=\".pdf,.png,.jpg,.jpeg\"",
+      "onChange={event => upload(event.target.files?.[0], 'loi')}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-forms.tsx",
+    "line": 105,
+    "endLine": 105,
+    "owner": "RequestForm",
+    "tag": "input",
+    "attributes": [
+      "type=\"file\"",
+      "accept=\".pdf,.png,.jpg,.jpeg\"",
+      "onChange={event => upload(event.target.files?.[0], 'floorPlan')}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 24,
+    "endLine": 24,
+    "owner": "ResourceManagement",
+    "tag": "input",
+    "attributes": [
+      "type=\"search\"",
+      "value={search}",
+      "onChange={event => setSearch(event.target.value)}",
+      "className={fieldClass}",
+      "placeholder=\"Name, owner or category\""
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 37,
+    "endLine": 37,
+    "owner": "ResourceManagement",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "value={editing.name}",
+      "onChange={event => setEditing({ ...editing, name: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 37,
+    "endLine": 37,
+    "owner": "ResourceManagement",
+    "tag": "input",
+    "attributes": [
+      "readOnly",
+      "value={editing.owner}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 38,
+    "endLine": 38,
+    "owner": "ResourceManagement",
+    "tag": "input",
+    "attributes": [
+      "type=\"number\"",
+      "min={1}",
+      "required",
+      "value={editing.capacity || ''}",
+      "onChange={event => setEditing({ ...editing, capacity: Number(event.target.value) })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 38,
+    "endLine": 38,
+    "owner": "ResourceManagement",
+    "tag": "input",
+    "attributes": [
+      "type=\"number\"",
+      "min={0}",
+      "required",
+      "value={editing.total}",
+      "onChange={event => setEditing({ ...editing, total: Number(event.target.value) })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 38,
+    "endLine": 38,
+    "owner": "ResourceManagement",
+    "tag": "input",
+    "attributes": [
+      "type=\"number\"",
+      "min={0}",
+      "max={editing.total}",
+      "required",
+      "value={editing.unavailable}",
+      "onChange={event => setEditing({ ...editing, unavailable: Number(event.target.value) })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 38,
+    "endLine": 38,
+    "owner": "ResourceManagement",
+    "tag": "input",
+    "attributes": [
+      "value={editing.category}",
+      "onChange={event => setEditing({ ...editing, category: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 40,
+    "endLine": 40,
+    "owner": "ResourceManagement",
+    "tag": "textarea",
+    "attributes": [
+      "required",
+      "rows={3}",
+      "value={editing.description}",
+      "onChange={event => setEditing({ ...editing, description: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 83,
+    "endLine": 83,
+    "owner": "ReleaseReturn",
+    "tag": "input",
+    "attributes": [
+      "type=\"number\"",
+      "name=\"quantity\"",
+      "min={1}",
+      "required",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 84,
+    "endLine": 84,
+    "owner": "ReleaseReturn",
+    "tag": "select",
+    "attributes": [
+      "name=\"condition\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 85,
+    "endLine": 85,
+    "owner": "ReleaseReturn",
+    "tag": "textarea",
+    "attributes": [
+      "name=\"remarks\"",
+      "required",
+      "rows={3}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 105,
+    "endLine": 105,
+    "owner": "AdminPage",
+    "tag": "input",
+    "attributes": [
+      "name=\"institution\"",
+      "defaultValue={state.settings.institution || 'Divine Word College of Calapan'}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 105,
+    "endLine": 105,
+    "owner": "AdminPage",
+    "tag": "input",
+    "attributes": [
+      "readOnly",
+      "value=\"@dwcc.edu.ph\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 106,
+    "endLine": 106,
+    "owner": "AdminPage",
+    "tag": "select",
+    "attributes": [
+      "name=\"inSystem\"",
+      "defaultValue={state.settings.inSystem || 'Enabled'}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 107,
+    "endLine": 107,
+    "owner": "AdminPage",
+    "tag": "select",
+    "attributes": [
+      "name=\"push\"",
+      "defaultValue={state.settings.push || 'Enabled (not connected)'}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 108,
+    "endLine": 108,
+    "owner": "AdminPage",
+    "tag": "input",
+    "attributes": [
+      "readOnly",
+      "value=\"Disconnected · only approved facilities may sync\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 108,
+    "endLine": 108,
+    "owner": "AdminPage",
+    "tag": "input",
+    "attributes": [
+      "readOnly",
+      "value=\"Disconnected · server configuration required\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 109,
+    "endLine": 109,
+    "owner": "AdminPage",
+    "tag": "input",
+    "attributes": [
+      "readOnly",
+      "value=\"Password confirmation + explicit signature consent\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 109,
+    "endLine": 109,
+    "owner": "AdminPage",
+    "tag": "input",
+    "attributes": [
+      "readOnly",
+      "value=\"Managed outside this UI · never exposed\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 113,
+    "endLine": 113,
+    "owner": "AdminPage",
+    "tag": "input",
+    "attributes": [
+      "type=\"search\"",
+      "value={search}",
+      "onChange={event => setSearch(event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 126,
+    "endLine": 126,
+    "owner": "AdminPage",
+    "tag": "input",
+    "attributes": [
+      "required",
+      "value={editing.name}",
+      "onChange={event => setEditing({ ...editing, name: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 127,
+    "endLine": 127,
+    "owner": "AdminPage",
+    "tag": "input",
+    "attributes": [
+      "type=\"email\"",
+      "required",
+      "pattern={'[^@]+@dwcc\\\\.edu\\\\.ph'}",
+      "value={editing.email}",
+      "onChange={event => setEditing({ ...editing, email: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 128,
+    "endLine": 128,
+    "owner": "AdminPage",
+    "tag": "select",
+    "attributes": [
+      "value={editing.role}",
+      "onChange={event => setEditing({ ...editing, role: event.target.value as User['role'] })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-management.tsx",
+    "line": 129,
+    "endLine": 129,
+    "owner": "AdminPage",
+    "tag": "select",
+    "attributes": [
+      "value={editing.department}",
+      "onChange={event => setEditing({ ...editing, department: event.target.value })}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 25,
+    "endLine": 25,
+    "owner": "RequestTable",
+    "tag": "input",
+    "attributes": [
+      "type=\"search\"",
+      "value={search}",
+      "onChange={event => setSearch(event.target.value)}",
+      "placeholder=\"Request ID, activity, requester…\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 26,
+    "endLine": 26,
+    "owner": "RequestTable",
+    "tag": "select",
+    "attributes": [
+      "value={status}",
+      "onChange={event => setStatus(event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 27,
+    "endLine": 27,
+    "owner": "RequestTable",
+    "tag": "input",
+    "attributes": [
+      "type=\"date\"",
+      "value={date}",
+      "onChange={event => setDate(event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 28,
+    "endLine": 28,
+    "owner": "RequestTable",
+    "tag": "select",
+    "attributes": [
+      "value={department}",
+      "onChange={event => setDepartment(event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 29,
+    "endLine": 29,
+    "owner": "RequestTable",
+    "tag": "select",
+    "attributes": [
+      "value={classification}",
+      "onChange={event => setClassification(event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 30,
+    "endLine": 30,
+    "owner": "RequestTable",
+    "tag": "select",
+    "attributes": [
+      "value={facility}",
+      "onChange={event => setFacility(event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 129,
+    "endLine": 129,
+    "owner": "Reports",
+    "tag": "input",
+    "attributes": [
+      "type=\"search\"",
+      "value={filters.search}",
+      "onChange={event => update('search', event.target.value)}",
+      "className={fieldClass}",
+      "placeholder=\"Request, activity, requester, equipment…\""
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 130,
+    "endLine": 130,
+    "owner": "Reports",
+    "tag": "select",
+    "attributes": [
+      "value={filters.status}",
+      "onChange={event => update('status', event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 131,
+    "endLine": 131,
+    "owner": "Reports",
+    "tag": "select",
+    "attributes": [
+      "value={filters.department}",
+      "onChange={event => update('department', event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 132,
+    "endLine": 132,
+    "owner": "Reports",
+    "tag": "input",
+    "attributes": [
+      "type=\"date\"",
+      "value={filters.from}",
+      "onChange={event => update('from', event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 133,
+    "endLine": 133,
+    "owner": "Reports",
+    "tag": "input",
+    "attributes": [
+      "type=\"date\"",
+      "min={filters.from}",
+      "value={filters.to}",
+      "onChange={event => update('to', event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 134,
+    "endLine": 134,
+    "owner": "Reports",
+    "tag": "input",
+    "attributes": [
+      "type=\"time\"",
+      "value={filters.after}",
+      "onChange={event => update('after', event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 135,
+    "endLine": 135,
+    "owner": "Reports",
+    "tag": "input",
+    "attributes": [
+      "type=\"time\"",
+      "min={filters.after}",
+      "value={filters.before}",
+      "onChange={event => update('before', event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-records.tsx",
+    "line": 136,
+    "endLine": 136,
+    "owner": "Reports",
+    "tag": "select",
+    "attributes": [
+      "value={filters.resource}",
+      "onChange={event => update('resource', event.target.value)}",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-ui.tsx",
+    "line": 78,
+    "endLine": 78,
+    "owner": "SignDialog",
+    "tag": "input",
+    "attributes": [
+      "value={user.name}",
+      "readOnly",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-ui.tsx",
+    "line": 78,
+    "endLine": 78,
+    "owner": "SignDialog",
+    "tag": "input",
+    "attributes": [
+      "value={user.role}",
+      "readOnly",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-ui.tsx",
+    "line": 80,
+    "endLine": 80,
+    "owner": "SignDialog",
+    "tag": "textarea",
+    "attributes": [
+      "name=\"remarks\"",
+      "rows={2}",
+      "className={fieldClass}",
+      "placeholder=\"Add relevant submission or approval remarks.\""
+    ]
+  },
+  {
+    "file": "src/space-pass-ui.tsx",
+    "line": 81,
+    "endLine": 81,
+    "owner": "SignDialog",
+    "tag": "input",
+    "attributes": [
+      "type={show ? 'text' : 'password'}",
+      "autoComplete=\"off\"",
+      "required",
+      "minLength={4}",
+      "placeholder=\"Use a demo password\"",
+      "className={fieldClass}"
+    ]
+  },
+  {
+    "file": "src/space-pass-ui.tsx",
+    "line": 82,
+    "endLine": 82,
+    "owner": "SignDialog",
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "required",
+      "className=\"mt-1 h-4 w-4 accent-[#285e45]\""
+    ]
+  },
+  {
+    "file": "src/space-pass-ui.tsx",
+    "line": 89,
+    "endLine": 89,
+    "owner": "ReasonDialog",
+    "tag": "textarea",
+    "attributes": [
+      "name=\"reason\"",
+      "required",
+      "minLength={8}",
+      "rows={4}",
+      "className={fieldClass}",
+      "placeholder=\"Provide a clear explanation (at least 8 characters).\""
+    ]
+  }
+]

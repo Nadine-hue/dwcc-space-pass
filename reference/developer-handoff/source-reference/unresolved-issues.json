@@ -1,0 +1,233 @@
+[
+  {
+    "id": "ISS-001",
+    "severity": "None",
+    "title": "Eight-department scope",
+    "existing": "All eight current departments and department administration are selected by Option A.",
+    "businessRule": "BR-001",
+    "options": "Do not re-open historical scope reduction.",
+    "question": "No remaining scope question. Preserve catalog and record scoping.",
+    "status": "RESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-002",
+    "severity": "None",
+    "title": "Role-based requesting and personnel designation",
+    "existing": "Student and Adviser may submit Facility/Equipment/Service. User Management assigns departmental Adviser/Dean; no requester exclusivity applies.",
+    "businessRule": "BR-002",
+    "options": "Keep personnel assignment integrity under ISS-017 separate.",
+    "question": "No missing requester-designation module.",
+    "status": "RESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-003",
+    "severity": "Production signoff blocker",
+    "title": "Electronic approval and signature integrity",
+    "existing": "Electronic decisions/signature UI are selected; current password checks and signature evidence are simulated.",
+    "businessRule": "BR-005",
+    "options": "Propose private signature versions, document hashes, authenticated consent and immutable actor/time events; do not claim legal validity.",
+    "question": "Which institutional acceptance, signature retention, identity assurance, reauthentication recency, tamper-evidence and document-version policies are required?",
+    "status": "PARTIALLY RESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-004",
+    "severity": "None",
+    "title": "VPAA/VPA source routing",
+    "existing": "All workflow() routes, independent/either stages and Admin non-approval are selected.",
+    "businessRule": "BR-006",
+    "options": "Implement exact workflow() with server policies, not a generic approval hierarchy.",
+    "question": "No alternative final-role branch is required. Revision/version implications remain ISS-012/020.",
+    "status": "RESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-005",
+    "severity": "Implementation blocker",
+    "title": "Updated ERD/SQL and Laravel repository absent",
+    "existing": "All entities/relationships/constraints/routes remain provisional.",
+    "businessRule": "BR-038",
+    "options": "Reconcile DATABASE_REQUIREMENTS.md before migrations; no schema approval inferred.",
+    "question": "Supply the updated ERD, SQL schema, existing Laravel repository and PHP/Laravel version constraints.",
+    "status": "UNRESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-006",
+    "severity": "Affected feature blocker",
+    "title": "Hybrid allocation accepted; integrity edge cases remain",
+    "existing": "Source global borrowed + date-overlap reserved calculation is selected, including all-status physical loans and parent-only canonical stock.",
+    "businessRule": "BR-013",
+    "options": "Implement exact calculation and locks; resolve DEF-004/005; physical stock seed counts require verification.",
+    "question": "Confirm treatment of overdue/damaged/lost unresolved balances, repair recovery, and counter corrections; no change to baseline formula without decision.",
+    "status": "PARTIALLY RESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-007",
+    "severity": "Production completeness blocker",
+    "title": "Availability baseline and external reservations",
+    "existing": "Submitted/Pending Approval/Approved strict overlaps block; adjacent endpoints allowed; end-based pending expiry exists. External booking coverage and earlier timeout absent.",
+    "businessRule": "BR-008",
+    "options": "Preserve current end-based expiry and conflict rule; no guarantee of complete campus availability without external entries.",
+    "question": "Who records external bookings, must that be comprehensive, and is any pending hold timeout earlier than activity end intended?",
+    "status": "PARTIALLY RESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-008",
+    "severity": "None",
+    "title": "Five-office ownership and technical services",
+    "existing": "Current resource owner catalog, all five offices and technical service modules selected.",
+    "businessRule": "BR-012",
+    "options": "Keep exact catalog/owner assignments; no historical example-based additions.",
+    "question": "No ownership-scope question remains; deployment inventory counts still require real verification.",
+    "status": "RESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-009",
+    "severity": "Affected feature blocker",
+    "title": "Adviser self-endorsement evidence",
+    "existing": "Applicable non-Draft Adviser Facility submission pre-records Adviser stage with submission consent; preserve behavior, no alternative reviewer.",
+    "businessRule": "BR-007",
+    "options": "Require real password/consent, identical version binding, actual actor and timestamp; preserve Academic VPAA-first incomplete-stage behavior.",
+    "question": "How should resubmission/version changes invalidate or retain the already recorded submission and self-endorsement evidence?",
+    "status": "PARTIALLY RESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-010",
+    "severity": "Affected feature blocker",
+    "title": "Time normalization and supported schedules",
+    "existing": "4–7 calendar days, multi-day/weekend support selected; campus timezone/normalization not specified.",
+    "businessRule": "BR-009",
+    "options": "Store consistent UTC instants with defined campus display/date arithmetic, after timezone decision.",
+    "question": "Confirm campus timezone and server normalization; do not invent holidays or operating hours.",
+    "status": "PARTIALLY RESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-011",
+    "severity": "Production signoff blocker",
+    "title": "Attachments and original print layouts",
+    "existing": "LOI required, floor plan optional, linked single LOI, MIME/size limits selected. Original institutional paper layouts/retention unavailable.",
+    "businessRule": "BR-010",
+    "options": "Keep current digital layout; private validated storage, immutable signed document versions; no fabricated paper fidelity.",
+    "question": "Provide original form templates and approved retention/access policy; are exact institutional print placements required?",
+    "status": "PARTIALLY RESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-012",
+    "severity": "Affected feature blocker",
+    "title": "Revision/classification changes and signed evidence",
+    "existing": "Appeals/revocation/revisions are in scope. Source retains approvals after edits, and classification changes reuse stage keys.",
+    "businessRule": "BR-018",
+    "options": "Do not carry stale approval to a materially changed document silently; versioning/invalidation policy must be approved.",
+    "question": "Which edits invalidate which signed document versions/stages, and may role-equivalent personnel resolve an appeal when the original actor changes?",
+    "status": "UNRESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-013",
+    "severity": "Non-blocking",
+    "title": "Cancellation and edit-based rescheduling edge cases",
+    "existing": "Cancellation guard/reason and existing edit permissions are selected. There is no dedicated reschedule action or extra cutoff.",
+    "businessRule": "BR-016",
+    "options": "Preserve eligibility; atomic reallocation and explicit signed-version policy; no new reschedule module.",
+    "question": "When permitted edit changes dates or linked items, which existing holds/documents/consents must be replaced or invalidated?",
+    "status": "UNRESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-014",
+    "severity": "Affected feature blocker",
+    "title": "Release, incidents and repair recovery",
+    "existing": "Partial release/return/loss/damage workflow selected. Repair/recovery to available stock and facility completion remain absent.",
+    "businessRule": "BR-021",
+    "options": "Keep source loss/return predicate; transaction-safe movement history, no fines; do not invent recovery or replacement workflow.",
+    "question": "How is damaged stock repaired or recovered, and how do partial/lost units affect final completion?",
+    "status": "UNRESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-015",
+    "severity": "Affected feature blocker",
+    "title": "Expiry notification and facility completion gaps",
+    "existing": "Pending expires at request end; no normal Facility→Completed path. Load and timer expiry notification behavior differ.",
+    "businessRule": "BR-020",
+    "options": "Use idempotent expiry scheduling at current end boundary; do not invent completion actor/cutoff.",
+    "question": "Should both expiry paths notify identically, and who/what completes a facility activity?",
+    "status": "UNRESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-016",
+    "severity": "Non-blocking",
+    "title": "Branding and deployment asset acceptance",
+    "existing": "Campus image is library interior; favicon AG-like monogram; original source bytes preserved.",
+    "businessRule": "BR-040",
+    "options": "Preserve visuals pending approved asset/accessibility corrections.",
+    "question": "Confirm accepted production assets/alt text and image licensing, without redesigning the reference.",
+    "status": "UNRESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-017",
+    "severity": "Affected feature blocker",
+    "title": "Active personnel assignment consistency",
+    "existing": "Numeric count includes inactive accounts as baseline. Save blocks duplicate active Adviser/Dean, Activate bypasses it, directory first match may be inactive.",
+    "businessRule": "BR-028",
+    "options": "Keep Account all-users count; lock assignment writes; record role/department changes and avoid fabricated fallback names.",
+    "question": "Approve enforcement of the existing active-assignment invariant on all writes and active-assignment directory lookup; define reassignment history visibility.",
+    "status": "UNRESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-018",
+    "severity": "Integration blocker",
+    "title": "Notification delivery, reminders and sync configuration",
+    "existing": "Reports/in-system notifications and service schedules selected. Firebase/Google settings are disconnected; precise reminder deadlines/provider configuration absent.",
+    "businessRule": "BR-030",
+    "options": "Implement persisted in-system notifications now; never simulate push/sync as delivered; no credentials embedded in source.",
+    "question": "Confirm actual Firebase/Google integration requirements, consent, reminder deadlines and failure/retry rules.",
+    "status": "UNRESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-019",
+    "severity": "Visual signoff blocker",
+    "title": "Screenshots and assistive-technology evidence",
+    "existing": "Source-based values extracted; no connected runtime screenshot evidence captured.",
+    "businessRule": "BR-039",
+    "options": "Use capture checklist; do not claim pixel-perfect or WCAG certification without verification.",
+    "question": "Provide a connected preview or approved screenshots across source role/page/state/viewports.",
+    "status": "UNRESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-020",
+    "severity": "Production integrity blocker",
+    "title": "Current prototype defects",
+    "existing": "Shared seed references, incomplete linked synchronization, no final availability recheck, mixed UTC/local comparisons, action guard gaps and counter errors exist.",
+    "businessRule": "BR-036",
+    "options": "See defect register for exact current behavior, proposed corrections, policies and test IDs; no silent bug-for-bug port.",
+    "question": "Confirm document-version invalidation and ambiguous domain outcomes; technical security/integrity corrections are required, not business redesign.",
+    "status": "UNRESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  },
+  {
+    "id": "ISS-021",
+    "severity": "Optional improvement",
+    "title": "Accessibility corrections",
+    "existing": "10px logo text, 30px calendar arrow width, tab/popup keyboard gaps remain.",
+    "businessRule": "BR-039",
+    "options": "Preserve styling baseline; implement keyboard/semantics improvements and record visible differences separately.",
+    "question": "Approve any necessary accessibility-only visual adjustments after a baseline capture.",
+    "status": "UNRESOLVED",
+    "decision": "Option A owner update; historical conflict resolved only to extent expressly stated"
+  }
+]

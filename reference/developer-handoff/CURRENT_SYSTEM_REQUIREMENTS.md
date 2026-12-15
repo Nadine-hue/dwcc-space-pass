@@ -1,0 +1,131 @@
+# Current system requirements — owner-selected Option A
+
+## Approved Batch 4 UI, location, and calendar integration
+
+The owner approved the Joana UI integration for the separate Batch 4 integration branch. Use a consistent responsive top-navigation shell instead of the earlier sidebar geometry; preserve role-specific authorization, all existing destinations, keyboard operation, active states, and mobile access. Keep Service reachable within the existing request workflow and retain exactly three reservation request types. Adopt compatible shared styles, tabs, tables, cards, controls, and modals around existing functional hooks.
+
+Remove the activity-location input and its applicable requirement from new Facility/Equipment reservation forms. `requests.location` remains nullable and is not dropped. New requests may store null; when an update omits location, preserve any existing value. Keep historical request details, signed-document evidence, and Service behavior readable and intact.
+
+Calendar events use server-side role-scoped detail authorization: requesters see their own details; Advisers/Deans see own and same-department Facility details; VPA sees authorized Facility details only; managing-office personnel see matching office resources/details only; System Administrator may see title, purpose, and status, without requester identities or private documents. Other authorized viewers receive resource/availability data and generic event details. For unauthorized viewers, represent actual blocking occupancy as Reserved/Unavailable rather than exposing internal workflow state; exclude rejected, cancelled, and other nonblocking requests from occupancy. Preserve existing direct-route authorization and resource scopes.
+
+## Phase 0 owner override — complete VPAA removal
+
+The owner approved complete removal of VPAA as a system role, account type, requester, reviewer, and approval stage. The intended role directory has ten roles. VPA remains active and independent with its existing final-review duties; no VPAA duty is transferred to VPA. VPAA signs required documents manually outside the application before upload. Full signed-document upload validation belongs to the later Request Management phase. References below to VPAA or 11 roles reflect the historical Make baseline only and are superseded wherever they describe current functionality.
+
+## Current electronic-signature enrollment authority (latest owner decision)
+
+Students and authorized reviewers may view Electronic Signature, register and replace only their own private, versioned signature image, and use their own signature in existing applicable requester or reviewer workflows. Enrollment does not confer reviewer authority: students cannot approve/reject requests, sign on behalf of reviewers, access or replace another user's signature, or bypass request policies. Authorized reviewer signing remains unchanged; System Administrators remain excluded from signature enrollment. Current-password, consent, image validation, historical-version preservation, and document/action authorization still apply. This decision supersedes the older Phase 7A student-enrollment exclusion; it does not add document-signing workflows or resolve institutional legal/retention policy.
+
+## Approved reviewer navigation refinement
+
+Current Laravel reviewer navigation uses separate Approval Queue (`/approvals`) and personal Request History (`/approvals/history`) destinations. Plural FACI Requests and Equipment Requests reviewer shortcuts are removed; Adviser and Student requester creation links remain. Queue shows only requests currently actionable by the reviewer. History shows one parent row per personally recorded successful decision, including previous rounds, and distinguishes the latest personal decision from current request status. Office reviewers may receive Facility parents through linked equipment. System Administrator retains read-only all-request monitoring under Request Monitoring, without personal reviewer history or approval authority. Documents, LOI, routing, and evidence remain unchanged.
+
+## Authority and evidence — Option A
+
+The owner selected **Option A: follow the latest Figma Make project**. Authority is: **latest owner decisions → current source and verified application behavior → updated confirmed business requirements → updated approved ERD/MySQL schema when supplied → implementation recommendations**. The ERD, SQL, and target Laravel repository remain unavailable. All suggested database structures and routes are PROVISIONAL, not approved migrations.
+
+VERIFIED means source-confirmed, not browser-tested. SIMULATED means mock/local behavior. PARTIAL means incomplete. MISSING means absent. PROPOSED means recommended production implementation. CONFLICT means an unresolved current inconsistency, not a superseded scope disagreement. UNRESOLVED requires a real decision. INACCESSIBLE identifies unavailable evidence. Original code examples/snapshots show prototype mechanisms, not production authentication or persistence. Historical restrictions are recorded only in `REQUIREMENTS_DECISION_LOG.md` as superseded.
+
+## Scope and architecture
+
+DWCC Space Pass is the current multi-department facility/equipment/technical-service request, electronic approval/signature, scheduling, inventory/accountability, tracking, notification, reporting and administration application. Preserve every production-intended mounted page and role-specific variation. `src/main.tsx` mounts `SpacePass.tsx`; `App.tsx` supplies Icon, Logo, Campus and CalendarView but its old default root is unmounted.
+
+Current React 19/Vite 8/TypeScript ES2020/Tailwind 4 implementation is a frontend prototype. Target remains maintainable Laravel/PHP/MySQL/Blade/Eloquent MVC with Vite and small JavaScript modules; inspect actual target versions first. No existing real API, authentication, database, legal signing, email, push or Calendar synchronization has been implemented. Option A confirms feature intent, not fake production mechanisms or seed values.
+
+## Departments
+
+- Information Technology
+- Accountancy
+- Business, Hospitality and Tourism Management
+- Criminal Justice
+- Education
+- Engineering
+- Architecture and Fine Arts
+- Arts and Sciences
+
+## Roles and office ownership
+
+| Role | Production-intended responsibility | Current ordered navigation |
+| --- | --- | --- |
+| Student | Own facility requests, equipment borrowing, appeals and personal reports. | Dashboard, Calendar, FACI Request, Equipment Request, My Requests, Notifications, Appeal, Reports |
+| Adviser | Assigned department endorsements and own requests; applicable self-endorsement. | Dashboard, Calendar, FACI Request, Equipment Request, Approval Queue, Request History, Notifications, Reports |
+| Dean | Assigned department facility and LOI reviews; no unrelated departmental access. | Dashboard, Calendar, FACI Requests, Approval Queue, Request History, Notifications, Reports |
+| VPA | Final facility and linked-equipment approval after every preceding stage. | Dashboard, Calendar, FACI Requests, Approval Queue, Request History, Notifications, Reports |
+| COMLAB | COMLAB facilities and equipment, schedules, releases and returns. | Dashboard, Facility Management, Equipment Management, FACI Requests, Equipment Requests, Schedule, Equipment Release and Return, Notifications, Reports |
+| ISSO | AVR, Gymnasium and ISSO equipment; not COMLAB or Properties inventory. | Dashboard, Facility Management, Equipment Management, FACI Requests, Equipment Requests, Schedule, Equipment Release and Return, Notifications, Reports |
+| Properties Personnel | Small Projector inventory, approvals, return/inspection, reconciliation, and incidents. | Dashboard, Equipment Management, Equipment Requests, Schedule, Returns & Inspection, Equipment Incidents, Notifications, Reports |
+| GS Supervisor | Chairs, tables and fans; quantity-based equipment accountability. | Dashboard, Equipment Management, Equipment Requests, Schedule, Equipment Release and Return, Equipment Incidents, Notifications, Reports |
+| Technical Support (existing `isso_lights_sounds` role code) | Sound, Light and LED Wall equipment and technical services; office is subordinate to ISSO. | Dashboard, Equipment Management, Technical Services, Equipment Requests, Service Requests, Schedule, Equipment Release and Return, Equipment Incidents, Notifications, Reports |
+| System Administrator | Accounts, office directory and audit records; no institutional approval authority. | Dashboard, Calendar, User Management, Role Management, School Management, Office Management, Resource Overview, System Reports, Audit Logs |
+
+## Account and personnel administration
+
+Public registration is Student only; form has first/last name, one of eight departments, institutional email @dwcc.edu.ph, password and confirmation. Prototype validates suffix/HTML minimum8/match then navigates to simulated verification without creating a user. Production creates a real Student account, hashes password, verifies/recoveries through real email, and logs into that user's role Dashboard. Personnel accounts are created by System Administrator. Every account has one role. Profile can change name/push preference, not email/role/department. Change Password must verify actual current password. No public personnel role selection.
+
+Admin User Management creates/edits names/emails/role/school-office and activates/deactivates. New accounts receive unique generated temporary passwords, shown once to System Admin after creation; they must change the password before entering the application. Save prevents duplicate email and duplicate active Adviser/Dean per school; enforce this intended invariant also on activation (source bypass defect). Role Management is a read-only ten-role directory, not arbitrary permissions CRUD. School Management lists School | Accounts | Designated Adviser | Designated Dean, numeric count of all school users including inactive, eight rows. Office Management adds/edits offices and independent/subordinate reporting relationships without changing approval authority. New offices start unassigned; existing manager-role mappings remain intact. Assignment is through User Management for offices already mapped to an existing role; new office authority mapping requires a separate decision. Source first-match inactive lookup/fake fallback people are defects/demo mechanisms. Preserve active assignment identity/history without inventing a new designation form.
+
+## Request permissions and visibility
+
+Student and Adviser may create Facility, Equipment and Service requests. Admin does not approve. COMLAB/ISSO office scheduling is separate from ordinary requesting. Viewing is `canSee`: Student own ID; Adviser/Dean own or same-department Facility/linked; VPA Facility/linked; managers own facility or any owned item, Lights/Sounds service; Admin all. `canApprove` requires visibility, Submitted/Pending Approval, no parentId, current stage includes role and no stage:role record. `canEdit` requires owner and (Returned for Revision OR Draft/Submitted/Pending Approval with zero approvals). Real server authorization must enforce these exact semantics on pages/actions/downloads/exports, not only buttons. Parent-linked detail uses parent tracker/authority.
+
+## Facility intake and scheduling
+
+Form defaults Draft, Academic, first active facility, local +5days09:00–12:00. Required title/purpose; end>start; new request start not past. Regular Facility reservations require at least four calendar days of advance notice; the 4–7-day period is recommended guidance only, reservations further ahead are accepted, and there is no maximum horizon. Authorized COMLAB/ISSO Institutional Priority schedule blocks are exempt from the minimum and may be same-day or otherwise short notice, but remain subject to active ownership, operating hours, past-time, conflict, unavailability, and transaction safeguards. Students and Advisers cannot create or manipulate that exemption. Weekends/multiple dates allowed. Active/nonunavailable facility, no conflict and LOI required; floor plan optional. One facility per request; no recurrence or multi-facility request. No extra holiday/setup buffer policy; operating hours are centrally configured. Facility-specific titles COMLAB Request for Use of School Facilities / Adapted AVR Requisition Form / Gymnasium Requisition Form. Upload PDF/PNG/JPEG<=1MiB. Facility linked equipment has separate document ID but one shared LOI. Draft save skips validate in source; production needs safe draft identity/types but must not require full submission fields just to save draft.
+
+Availability conflict = another Facility record with the same facility in Submitted, Pending Approval, Awaiting Requester Decision, or Approved, with existing.start < proposed.end AND existing.end > proposed.start. An Awaiting Requester Decision Facility hold ends at its scheduled end boundary. Equal endpoints are not overlap. Draft/Returned for Revision/Rejected/Appeal Pending/Cancelled/Revoked/Expired/Completed do not block. Calendar may still show Completed. Unavailable/inactive resources are excluded by callers, not conflict() itself. Priority/unavailable office blocks are Approved Facility records with no ordinary approvals; COMLAB/ISSO only, valid owned active resource, no conflict, never silent displacement. External reservation import/complete registry absent; do not promise complete campus availability. Pending expires only at request end in current code; no earlier hold timeout is defined. Local timer every60seconds and load check are replaced by idempotent server scheduling; notification discrepancy and Facility completion path remain open.
+
+## Equipment and technical service intake
+
+EquipmentPicker lists active Equipment, searchable name/category and filterable by managing office; hidden selected office items remain selected. Quantity min0/maxavailable/step1 UI; positive quantities retained. Validate at least one Equipment item, active resource and period stock upper bound; add explicit positive integer validation server-side. Equipment location optional, dates are pickup/expected-return, no standalone LOI. Multiple owners allowed; independent reviews. Service select lists active Services; no physical stock. Source Service overlap blocks any same-service overlapping request except Rejected/Cancelled/Completed; this includes hidden Draft/Expired/Revoked states and differs from Facility. Preserve as evidence, resolve DEF-009 before altering statuses. No generic resource-owner substitution.
+
+## Electronic approval routes
+
+| Request configuration | Current ordered stages |
+| --- | --- |
+| ISSO Academic | Adviser OR Dean → other equipment owners (parallel if any) → ISSO → VPA |
+| ISSO Non-Academic | Dean → other owners (parallel if any) → ISSO → VPA |
+| COMLAB Academic | Adviser → Dean → other owners (parallel if any) → COMLAB → VPA |
+| COMLAB Non-Academic | Adviser → Dean → other owners (parallel if any) → COMLAB → VPA |
+| Standalone Equipment | Unique item owners, independent in one stage; all required |
+| Linked Equipment | Parent facility route; no direct child stage approval |
+| Service | Technical Support (existing `isso_lights_sounds` role code) |
+
+For linked requests, owners equal to facility office are excluded from the early owner group and reviewed with that office stage. Either stage needs one Adviser/Dean outcome, parallel stage all unique owners, sequential stages first incomplete. Save of non-Draft Adviser Facility automatically records applicable Adviser endorsement with submission consent/signature before stage advancement. Non-Academic ISSO has no Adviser stage. Do not add another endorsement or alternative reviewer. Record actual chronology, not fictitious chronological approval order.
+
+`confirmApproval` stores role,name,time,remarks,documents,signature and per-document signature records, then Approved if all stages complete else Pending Approval. UI signature confirm lists included documents, printed name/role, preview, optional remarks, password and explicit consent. Applicable Dean review includes LOI; VPA/managers include linked documents, manager assigned items only. Owner submission includes main form, Facility LOI, linked equipment and applicable self-endorsement. VPAA's manually signed document is obtained before upload; no in-system VPAA approval or synthetic signature is generated. The full upload redesign is deferred to Request Management. Real password verification, secure own signature/version storage, immutable document hashes, actor/stage/time/consent, transaction/idempotency and access audit remain required for active reviewers.
+
+## Lifecycle, editing, cancellation, appeals, revocation
+
+Canonical statuses: Draft, Submitted, Pending Approval, Awaiting Requester Decision, Approved, Returned for Revision, Rejected, Appeal Pending, Cancelled, Revoked, Expired, Completed. Normal submit writes Pending Approval (Submitted has no ordinary current-form write path). Source transitions retained in status-transitions.json. Reject/revision current reviewer only, reason>=8characters UI; Rejected stores rejectingRole. Owner eligible cancellation from Draft/Submitted/Pending/Approved/Returned only with no outstanding released-returned-lost item. Reason required. Rejected owner may appeal; same rejectingRole authorizes revision or denies, role-based not person-specific. Appeal does not unlock editing. Approved recorded approving-role may revoke. LS Approved Service can complete; source handler missing Approved guard is corrected on server. Source revisions and classification changes retain approvals; secure document-version invalidation is genuinely unresolved, not permission to reuse a signature on changed content.
+
+## Inventory and physical accountability
+
+Canonical requests exclude parentId children. Physical borrowed quantities from legacy release movements remain counted across all statuses/dates. Unissued standalone Equipment reservations use Submitted/Pending Approval/Approved; active linked Equipment also remains reserved while its Facility parent is Awaiting Requester Decision, only through the scheduled end boundary. After that boundary, the linked unissued hold expires without changing request status/history or erasing physical outstanding loans. Facility availability is blocked by Submitted, Pending Approval, Awaiting Requester Decision, and Approved through the applicable interval. Date-specific checks use strict interval overlap; unscoped management inventory totals reservations across all dates, except the expired Awaiting linked hold. available=max(0,total-unavailable-borrowed-reserved). The latest owner-approved Batch 3 return-only clarification supersedes older release-screen requirements: no active manual release action/route is exposed, and approved quantities are accounted through returns, losses, or authorized never-collected reconciliation without fabricating release/custody records. Retain legacy release service handling and historical movements. Good or usable-damaged returns reduce the outstanding approved quantity without increasing unavailable stock; lost or unusable-damaged outcomes increase unavailable stock. Recovery of a lost item adjusts unavailable stock according to its recorded inspection condition; broader institutional repair/recovery and stock-restoration policy remains unresolved. Cancel/revoke/expiry free unissued holds, never erase physical outstanding balances. No parent/child double count.
+
+Resource manager owns every mutable item; total cannot drop below borrowed+reserved+unavailable; referenced/history Equipment cannot be removed, deactivate instead. Facility activate/availability toggle and capacity exist. Services are scheduled, not stock. Managing offices use return/inspection and overdue views for approved equipment; manual release is not an active workflow. Return/loss/never-collected accounting cannot exceed the approved quantity. Standalone Equipment may become Completed when all approved quantities are accounted through return, loss, or authorized never-collected reconciliation; unresolved incidents remain visible and may continue to restrict inventory. Facility does not auto-complete from linked returns. Record incidents responsible person/time/quantity/details and no fines/payments. The current lost-item recovery flow records inspection condition and adjusts unavailable stock accordingly; broader institutional repair/recovery policy remains unresolved. Fix counter discrepancies and use atomic movements/incidents/resource updates; do not hide corrupted negatives with a clamp alone.
+
+## Tracking, dashboards, calendars, reports, notifications
+
+Preserve the ten active role dashboards and source-scoped KPI formulas/layouts, current personnel progress/stage counts/percent, expandable stage history and actor/document evidence. Draft shows planned route and0%; scheduled office blocks show100%. Some metric labels/formulas are defects, not approved statistics (19/defect register). Preserve current UI geometry while documenting corrected intended calculation.
+
+Calendar/Schedule has Monthly/Weekly(default)/Daily, mini month/date navigation, resource/status filters, Today (reset/detail-close/scroll), hourly overlap lanes and multi-day events, selected inline detail, anonymized unrelated title/purpose. Managers have Schedule, not Calendar. COMLAB/ISSO Facility+Equipment modes; Lights/Sounds Equipment+Service; other managers Equipment; nonmanagers Facility. Awaiting Requester Decision remains calendar-visible for Facility requests; its active linked Equipment hold lasts only through the scheduled end, while standalone Equipment in that status does not reserve stock. Blocking and calendar visibility sets otherwise remain distinct. No drag/drop, recurrence, live external import or actual Google sync exists.
+
+Reports: role-scoped Facility/Equipment tabs, LS Service tab, search/status/department/resource/date-overlap/start-time filters, matching counts, status SVG and monthly bars, chart toggle, filtered CSV and browser print-to-PDF. No server-generated PDF or chart SDK required for parity. Preserve exact column order/pagination, numeric Department Account. CSV and print must not leak foreign records; neutralize formula injection.
+
+Notifications: role/user/request scoping, unread badge/history/dropdown, mark-one/all, request links and status-action generation. Persist server-side and notify after commit; seeded3/2/1-day reminders are examples, not an approved scheduler deadline. Profile preference alone does not activate Firebase. Google Calendar disconnected and eligible only Approved Facility by current copy; integration/consent/retry details are open. Email intended for verification/recovery; ordinary request notifications in-system/push, no SMS/payment feature.
+
+## Demonstration-to-production boundary
+
+### Phase 6B owner clarification
+
+Facility and Equipment drafts may remain incomplete and do not hold inventory. Facility-linked equipment selections belong exclusively to a child Equipment request and must survive draft save/reopen, quantity changes, unrelated edits, and explicit removal without duplicate child requests or allocations. Students and Advisers may permanently delete only their own Draft requests (including eligible linked child allocations) through an authorized, confirmed DELETE action; submitted and other historical statuses must be retained. Deletion must reject protected operational history, preserve audit history, and record the deletion.
+
+The production calendar requires functional Monthly, Weekly, and Daily views over real facility reservations, institutional blocks, and resource unavailability, with period-correct navigation, filters, date/time details, and privacy-safe titles. Reservation date/time controls should preview actual resource-specific availability for the displayed period, disable known impossible choices, preserve partial dates, and recheck the complete interval server-side. Preview data creates no hold; unknown or stale results must not be presented as confirmed availability. Regular Facility requests use the four-calendar-day minimum with no maximum, while only authorized Institutional Priority blocks receive short-notice exemption.
+
+Remove demonstration banners, Preview role selector, Explore Student demo shortcuts, prototype state controls and test-only simulation screens as production controls. Preserve real loading/empty/validation/error/success states, not their testing toggles. Replace hardcoded identities/sample reservations/localStorage with real authenticated server records. Replace any-password login/consent, registration navigation-only, email/reset success-only, push/sync disconnected claims and local approvals with real secure services where confirmed. Keep illustrative seed quantities only isolated fixtures until deployment inventory verified. Do not copy unmounted legacy screens/catalog/statuses into new scope.
+
+## Cross-module and non-functional requirements
+
+One canonical backend query model drives stock, calendars, requests, reports, dashboards and notifications after writes. Transactions lock stable facility/resource rows, recheck intervals/quantities/status/version, commit request/items/documents/approval/movements/audit atomically; use deterministic lock order and idempotency for concurrent/repeated actions. Scope files/exports as strictly as detail views; private validated attachments; secure cookies, CSRF, hashed passwords, session regeneration, rate limits, escaped output and fillable whitelists. Audit actual account identity, role/department at action, document/version/hash, stage/action/reason/time and outcome; no raw passwords/tokens in logs.
+
+Preserve extracted Inter, custom md800px, green palette, sidebar256px, sticky80px-min header, card geometry, original SVGs and assets. Use shared Blade components, not redesign. Verify five viewports, keyboard/focus/accessible dialogs; exact visual capture and institutional accessibility changes remain open. Do not claim pixel-perfect, secure legal signing, real integrations or backend completion without tests. All data schema proposals remain provisional.

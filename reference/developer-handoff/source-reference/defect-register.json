@@ -1,0 +1,156 @@
+[
+  {
+    "id": "DEF-001",
+    "name": "Approval final-state validation",
+    "source": "src/SpacePass.tsx:128–140",
+    "current": "confirmApproval checks canApprove but no current conflict/stock/active-resource recheck.",
+    "recommendation": "Server lock resources/request, revalidate current allocation before stage action/commit; never approve invalid booking silently.",
+    "businessRule": "BR-036",
+    "test": "TC-054",
+    "decisionState": "Technical correction; preserve route and UI.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-002",
+    "name": "Signed document revision/classification",
+    "source": "src/SpacePass.tsx:101–111,155–163; src/space-pass-model.ts:199–202",
+    "current": "Resubmission retains approval map, self-endorsement can be overwritten; classification changes reuse keys; versions not tracked.",
+    "recommendation": "Version documents and approval evidence; obtain explicit invalidation/retention policy before affected writes.",
+    "businessRule": "BR-015",
+    "test": "TC-060",
+    "decisionState": "Owner/institution decision required; no invented stage reset.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-003",
+    "name": "Linked canonical synchronization",
+    "source": "src/SpacePass.tsx:77–118; src/space-pass-forms.tsx:44–46",
+    "current": "updateRecord omits schedule/title/purpose, child editing can count parent against itself, child cancel leaves linkedId.",
+    "recommendation": "One canonical allocation and atomic document synchronization; resolve cancellation/link semantics before implementation.",
+    "businessRule": "BR-014",
+    "test": "TC-050",
+    "decisionState": "Technical synchronization correction; cancellation ambiguity remains.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-004",
+    "name": "Lost and overdue counters",
+    "source": "src/SpacePass.tsx:203,242; src/space-pass-records.tsx:151",
+    "current": "Several counters use released-returned without lost, while stock and ReleaseReturn subtract lost.",
+    "recommendation": "Use canonical outstanding=released-returned-lost for physical borrower balance across counters; keep loss unavailable.",
+    "businessRule": "BR-022",
+    "test": "TC-051",
+    "decisionState": "Required consistency correction, not new stock policy.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-005",
+    "name": "Atomic movements/negative balances",
+    "source": "src/space-pass-management.tsx:63–77; src/space-pass-model.ts:203–211",
+    "current": "Incident and request updates separate; max(0) masks corrupted balances; no concurrent locks/integer checks.",
+    "recommendation": "One locked transaction for movement/incident/stock/status; invariants and positive integer validation; surface corruption.",
+    "businessRule": "BR-013",
+    "test": "TC-044",
+    "decisionState": "Required integrity correction.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-006",
+    "name": "Active personnel invariants",
+    "source": "src/space-pass-management.tsx:97–103,114–126",
+    "current": "Activation bypasses active Adviser/Dean uniqueness; first directory match may inactive.",
+    "recommendation": "Apply invariant to all writes, lock department-role assignment, show active designated relationship consistently.",
+    "businessRule": "BR-027",
+    "test": "TC-056",
+    "decisionState": "Intended invariant clear; historical display decision under ISS-017.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-007",
+    "name": "Guard/no-op audit",
+    "source": "src/SpacePass.tsx:147–165",
+    "current": "Some invalid reason actions log unchanged updates; service complete relies on UI Approved guard.",
+    "recommendation": "Reject invalid operation/stale state explicitly, log only actual action outcome; enforce service Approved state.",
+    "businessRule": "BR-017",
+    "test": "TC-067",
+    "decisionState": "Required server security correction.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-008",
+    "name": "Timezone consistency",
+    "source": "src/SpacePass.tsx:198,203,242; src/space-pass-model.ts:67–74",
+    "current": "Local datetime strings compared with UTC ISO slices in some dashboards/reports.",
+    "recommendation": "Use confirmed campus timezone and normalized instants consistently; retain calendar-day 4–7-day rule.",
+    "businessRule": "BR-009",
+    "test": "TC-068",
+    "decisionState": "Timezone decision required.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-009",
+    "name": "Service conflict status set",
+    "source": "src/space-pass-forms.tsx:63–64; src/SpacePass.tsx:174–176",
+    "current": "Service validation excludes only Rejected/Cancelled/Completed, so Draft/Revoked/Expired/Appeal Pending may block; calendar may hide them.",
+    "recommendation": "Preserve and flag exact current predicate; obtain intended service-blocking statuses before changing it.",
+    "businessRule": "BR-011",
+    "test": "TC-069",
+    "decisionState": "Owner decision required; do not reuse Facility statuses automatically.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-010",
+    "name": "Expiry/completion",
+    "source": "src/SpacePass.tsx:18–22,53–62; src/space-pass-management.tsx:72–75",
+    "current": "Load expiry lacks notification, timer adds one; no Facility completion; lost items cannot complete standalone.",
+    "recommendation": "Idempotent backend expiry at current end; request notification/completion/loss closure decisions.",
+    "businessRule": "BR-020",
+    "test": "TC-059",
+    "decisionState": "Mixed technical and unresolved business behavior.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-011",
+    "name": "Dashboard/report semantics",
+    "source": "src/SpacePass.tsx:195–218; src/space-pass-management.tsx:62; src/space-pass-records.tsx:151–163",
+    "current": "Available Resources counts active only; Approved quantities counts all entry quantities; approval history excludes negatives; seed LOI identifiers differ.",
+    "recommendation": "Document exact measures; correct labels/calculations transparently, preserve layout and obtain ambiguous metric definitions.",
+    "businessRule": "BR-030",
+    "test": "TC-070",
+    "decisionState": "No fabricated certified utilization.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-012",
+    "name": "Calendar palette/filter/UI",
+    "source": "src/App.tsx:267–271; src/SpacePass.tsx:174–183",
+    "current": "Monthly colors use legacy venue list; Confirmed filter omits Completed even though event labels Confirmed; checkbox list initialized once.",
+    "recommendation": "Use same resource-ID palette; recompute filters; preserve Completed non-blocking until explicit policy change.",
+    "businessRule": "BR-031",
+    "test": "TC-071",
+    "decisionState": "Display consistency recommendation.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-013",
+    "name": "Seed/shared storage/demo authentication",
+    "source": "src/space-pass-model.ts:218–258; src/SpacePass.tsx:17–52; src/space-pass-account.tsx:11–18",
+    "current": "Nested approvals can share objects; shallow storage validation; demo always Student login; no durable auth.",
+    "recommendation": "Isolated test fixtures; real auth/persistence; no demo controls or sample account shortcuts in production.",
+    "businessRule": "BR-026",
+    "test": "TC-072",
+    "decisionState": "Replacement required, not production feature.",
+    "status": "OPEN / not fixed in reference application"
+  },
+  {
+    "id": "DEF-014",
+    "name": "Exports/private uploads",
+    "source": "src/space-pass-ui.tsx:156–174; src/space-pass-forms.tsx:74–80",
+    "current": "CSV quoting does not neutralize formulas; browser dataURLs not secure file storage or validation.",
+    "recommendation": "Escape/neutralize CSV; validate file content/MIME/size, private storage and per-request read policies.",
+    "businessRule": "BR-010",
+    "test": "TC-053",
+    "decisionState": "Required security correction.",
+    "status": "OPEN / not fixed in reference application"
+  }
+]
