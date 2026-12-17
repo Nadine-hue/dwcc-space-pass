@@ -1,242 +1,349 @@
 # DWCC Space Pass
 
-DWCC Space Pass is a web-based facility and equipment reservation and resource management system developed using Laravel 13 for Divine Word College of Calapan (DWCC). It provides a central platform for submitting facility and equipment requests, processing approvals, managing reservations, handling private documents, and monitoring resource accountability.
+DWCC Space Pass is a web-based facility and equipment reservation and resource management system developed using Laravel 13 for Divine Word College of Calapan (DWCC). It provides a central platform for submitting facility and equipment requests, processing approvals, managing reservations, and monitoring resource availability.
 
-The system supports campus resource management by organizing reservation requests, approval processes, facility usage, and equipment transactions within a Laravel-based web application.
+## Features
 
-## Main System Capabilities
+- **Facility and Equipment Requests** – Allows students, faculty, and staff to submit facility and equipment requests.
+- **Request Approval** – Provides an approval process for reviewing and managing submitted requests.
+- **Reservation Management** – Helps authorized personnel manage schedules and reservations.
+- **Resource Management** – Supports the management of available facilities and equipment.
+- **User Management** – Provides role-based access for students, faculty, staff, and administrators.
+- **Request Monitoring** – Allows users to monitor the status of their submitted requests.
 
-1. **Facility and Equipment Requests**
-   - Submit requests for campus facilities and equipment.
-   - Manage requests through the system's approval process.
-   - Maintain records of facility and equipment requests.
+## Technology Stack
 
-2. **Reservations and Scheduling**
-   - Manage facility and equipment reservations.
-   - Maintain reservation records for campus resources.
-   - Support organized resource scheduling and usage tracking.
+- **Framework:** Laravel 13
+- **Backend:** PHP
+- **Frontend:** Blade, JavaScript, Tailwind CSS, and Vite
+- **Database:** MySQL
+- **Development Environment:** Laragon
+- **Package Managers:** Composer and npm
+- **Version Control:** Git and GitHub
 
-3. **Request Approvals**
-   - Process submitted requests through the application's approval workflows.
-   - Maintain request and approval records.
-   - Support administrative oversight of reservation activities.
+## Requirements
 
-4. **Private Document Management**
-   - Handle documents associated with system requests.
-   - Store private request files through Laravel-managed private storage.
-   - Restrict access to protected documents through application controls.
-
-5. **Resource Accountability**
-   - Maintain equipment and resource transaction records.
-   - Support monitoring of resource usage and accountability.
-   - Keep relevant records for facility and equipment management.
-
-## Technology Stack and Local Environment
-
-| Component | Technology |
-|---|---|
-| Local Development Environment | Laragon |
-| Web Framework | Laravel 13 |
-| Backend | PHP 8.3+ |
-| Database | MySQL 8.0+ |
-| Frontend | Laravel Blade and Vite-managed assets |
-| Dependency Management | Composer and npm |
-| Database Management | MySQL-compatible database tools |
-| Version Control | Git and GitHub |
-
-## System Requirements
+Install the following software before setting up the project:
 
 - Windows 10 or Windows 11 (64-bit)
-- Laragon with PHP 8.3 or newer
-- MySQL 8.0 or newer
-- Composer 2
-- Node.js `^20.19.0` or `>=22.12.0`
-- npm
-- Git for Windows
+- [Laragon](https://laragon.org/)
+- PHP 8.3 or later
+- [Composer](https://getcomposer.org/)
+- [Node.js](https://nodejs.org/)
+- [Git](https://git-scm.com/)
+- [Visual Studio Code](https://code.visualstudio.com/)
+- MySQL 8.0 or later
 
-The project uses `composer.lock` and `package-lock.json` to maintain consistent dependency versions. Use `composer install` and `npm ci` when setting up the project.
+## Installation and Setup
 
-## Local Setup and Installation
+Follow these instructions to install DWCC Space Pass on a local Windows computer for the first time.
 
 ### 1. Clone the Repository
 
-Open Laragon Terminal and navigate to the `www` directory.
+Open PowerShell and navigate to the Laragon `www` directory.
 
-```bash
+```powershell
 cd C:\laragon\www
+```
+
+Clone the repository:
+
+```powershell
 git clone https://github.com/Nadine-hue/dwcc-space-pass.git
+```
+
+Navigate to the project directory:
+
+```powershell
 cd dwcc-space-pass
 ```
 
-### 2. Start Laragon Services
+Open the project in Visual Studio Code:
 
-Open Laragon and select **Start All** to start the required local services.
-
-Check that the selected PHP and MySQL versions meet the project requirements.
-
-### 3. Install Dependencies
-
-Run:
-
-```bash
-composer install
-npm ci
+```powershell
+code .
 ```
+
+### 2. Start Laragon
+
+1. Open Laragon.
+2. Start Apache and MySQL.
+3. Check that the MySQL service is running.
+
+### 3. Install Project Dependencies
+
+Open the integrated terminal in Visual Studio Code and run:
+
+```powershell
+.\setup.ps1 -InstallDependencies
+```
+
+This setup command prepares the project's dependencies and frontend assets.
+
+If PowerShell prevents the script from running, open PowerShell in the project directory and use the execution policy permitted by your computer or institution. Do not change the computer-wide execution policy unnecessarily.
 
 ### 4. Configure the Environment
 
-Create your local environment file:
+Check whether the project contains a `.env` file.
 
-```bash
+If it does not, create one from the example file:
+
+```powershell
 Copy-Item .env.example .env
 ```
 
-Generate the Laravel application key:
+Open `.env` and configure the application URL:
 
-```bash
-php artisan key:generate
+```env
+APP_URL=http://127.0.0.1:8001
 ```
 
-Configure the database connection in `.env` using your own local database credentials.
+Configure the MySQL connection:
 
-Example:
-
-```dotenv
-APP_NAME="DWCC Space Pass"
-APP_ENV=local
-APP_DEBUG=true
-APP_URL=http://127.0.0.1:8000
-
+```env
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=dwcc_space_pass
-DB_USERNAME=your_local_database_user
-DB_PASSWORD=your_local_database_password
+DB_DATABASE=dwcc_space_pass_fresh
+DB_USERNAME=dwcc_baseline
+DB_PASSWORD=your_baseline_password
 ```
 
-Do not commit your `.env` file or share local database credentials.
+Use the database credentials created for the project. Do not leave a real database password in a public repository.
+
+For local email testing, use the project's log-based mail configuration:
+
+```env
+MAIL_MAILER=log
+MAIL_FROM_ADDRESS="no-reply@dwcc.edu.ph"
+MAIL_FROM_NAME="${APP_NAME}"
+```
+
+Save the `.env` file.
 
 ### 5. Prepare the Database
 
-For an independent local development installation, create the database in MySQL and run:
+Open Laragon's database management tool or phpMyAdmin.
 
-```bash
-php artisan config:clear
-php artisan migrate
-php artisan db:seed
+Create the project database:
+
+```sql
+CREATE DATABASE dwcc_space_pass_fresh;
 ```
 
-The standard database seeder includes the project's reference data.
+The project uses separate database accounts for initialization and normal application operations:
 
-**For the prepared group-testing environment:** Follow the dedicated Shared Baseline Setup documentation instead. It uses a separate database provisioning procedure and must not be mixed with the independent development setup.
+- **dwcc_baseline** – Used during the guarded database initialization process.
+- **dwcc_runtime** – Used by the application during normal operation.
 
-### 6. Build Frontend Assets
+Create and configure these accounts using the database permissions specified by the project's setup requirements. Use separate passwords for each account.
 
-Run:
+Do not use the MySQL root account as the application's permanent database account.
 
-```bash
-npm run build
+### 6. Initialize the Database
+
+Return to the project terminal and run:
+
+```powershell
+.\setup.ps1 -Initialize
 ```
 
-### 7. Create the First Local System Administrator
+Follow the initialization process.
 
-Run:
+The project uses a guarded database initialization procedure. Do not replace it with commands such as:
 
-```bash
-php artisan spacepass:admin:create --local
+```powershell
+php artisan migrate:fresh
 ```
 
-Follow the interactive prompts to create a local administrator account.
+Do not manually reset or delete the database to resolve initialization problems. These actions can remove existing records.
+
+After successful initialization, update the database credentials in `.env` to use the runtime account:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=dwcc_space_pass_fresh
+DB_USERNAME=dwcc_runtime
+DB_PASSWORD=your_runtime_password
+```
+
+Save the file.
+
+### 7. Generate the Application Key
+
+If the setup process has not generated an application key, run:
+
+```powershell
+php artisan key:generate
+```
+
+Do not replace an existing application key on a database that already contains application data.
 
 ### 8. Run the Application
 
 Start the Laravel development server:
 
-```bash
-php artisan serve
+```powershell
+php artisan serve --host=127.0.0.1 --port=8001
 ```
 
-Open your browser at:
+Open your browser and visit:
 
-http://127.0.0.1:8000
+**http://127.0.0.1:8001**
 
-## Database and Data Management
+DWCC Space Pass should now be accessible on your local computer.
 
-DWCC Space Pass uses MySQL for application data.
+## First-Time System Usage
 
-Each developer must maintain an independent local database and environment configuration. Cloning the repository does not transfer another developer's database records, user accounts, uploaded documents, application key, or environment credentials.
+After starting the application, users can access DWCC Space Pass through their browser.
 
-The application uses Laravel migrations and seeders to manage database structure and reference data.
+### Student Registration
 
-Do not run destructive database operations against an existing database without explicit authorization and an appropriate backup.
+1. Open the DWCC Space Pass login page.
+2. Select the registration option.
+3. Enter the required account information.
+4. Register using an official DWCC email address ending in `@dwcc.edu.ph`.
+5. Submit the registration form.
+6. Complete the email verification process if requested.
 
-## Security and Data Protection
+For local testing, email messages use the configured log-based mail system rather than being sent to a real inbox. Check the application's configured mail log to retrieve verification details.
 
-- Keep `.env` files, passwords, tokens, and database credentials private.
-- Never commit database exports or personal documents.
-- Keep private request documents inside Laravel-managed private storage.
-- Do not expose private document storage through a public symbolic link.
-- Use separate database credentials for each local environment.
-- Follow the application's authorization and database safety requirements when modifying or testing the system.
+**Note:** The default demo-account setup may use the `@spacepass.test` domain. These are local testing accounts, not official DWCC email accounts. The demo-account configuration must be adjusted before using those accounts to represent institutional users.
 
-## Documentation and Developer References
+### Faculty and Staff Accounts
 
-Additional project documentation is maintained in the repository:
+Faculty and staff accounts follow the account creation and access process configured by the system administrator.
 
-- `docs/` – System, database, development, implementation, and technical documentation.
-- `reference/developer-handoff/` – Developer handoff materials, requirements, and project references.
-- `AGENTS.md` – Repository development and database safety instructions.
+Users should use the credentials provided to them and follow the applicable account verification process.
 
-Refer to the relevant setup documentation before preparing a shared group-testing environment.
+### Submitting a Facility or Equipment Request
 
-## Useful Artisan Commands
+1. Log in to your account.
+2. Open the request section.
+3. Select the facility or equipment you need.
+4. Enter the required reservation information.
+5. Review your request.
+6. Submit the request.
+7. Check your account to monitor its status.
 
-Clear cached configuration:
+### Reviewing and Managing Requests
 
-```bash
-php artisan config:clear
+Authorized personnel can access the management features available to their assigned roles.
+
+Depending on their permissions, they can:
+
+- Review submitted requests.
+- Approve or reject requests.
+- Manage facility and equipment records.
+- Monitor reservation schedules.
+- Track request information.
+
+## Running the Project Again
+
+After completing the initial installation, you do not need to repeat the dependency installation or database initialization steps every time.
+
+To run DWCC Space Pass again:
+
+1. Open Laragon.
+2. Start Apache and MySQL.
+3. Open the project folder in Visual Studio Code.
+4. Open the integrated terminal.
+5. Run the development server:
+
+```powershell
+php artisan serve --host=127.0.0.1 --port=8001
 ```
 
-Clear application caches:
+6. Visit:
 
-```bash
-php artisan optimize:clear
+**http://127.0.0.1:8001**
+
+Keep the terminal running while using the application.
+
+## Database Information
+
+DWCC Space Pass uses MySQL to store its application data, including:
+
+- User accounts and roles
+- Facility records
+- Equipment records
+- Reservation requests
+- Approval records
+- Reservation schedules
+- Other system-related information
+
+The project separates database initialization access from normal application access.
+
+Do not run database reset commands on a database containing records that you want to keep.
+
+## Troubleshooting
+
+### MySQL Connection Error
+
+- Check that MySQL is running in Laragon.
+- Verify the database name, username, and password in `.env`.
+- Check that the database accounts have the required permissions.
+
+### Application Key Error
+
+If the application reports that the key is missing, run:
+
+```powershell
+php artisan key:generate
 ```
 
-Clear compiled Blade views:
+Only generate a new key when setting up a new installation without an existing application key.
 
-```bash
-php artisan view:clear
+### Dependencies Are Missing
+
+Run the dependency setup command again:
+
+```powershell
+.\setup.ps1 -InstallDependencies
 ```
 
-Run database migrations:
+### Frontend Assets Are Not Loading
 
-```bash
-php artisan migrate
-```
+Run:
 
-Run database seeders:
-
-```bash
-php artisan db:seed
-```
-
-Inspect application routes:
-
-```bash
-php artisan route:list
-```
-
-Build frontend assets:
-
-```bash
+```powershell
 npm run build
 ```
 
----
+Then refresh the browser.
 
-**DWCC Space Pass**
+### Configuration Changes Are Not Applied
 
-Divine Word College of Calapan
-Laravel-based Facility and Equipment Reservation and Resource Management System
+Clear the Laravel configuration cache:
+
+```powershell
+php artisan config:clear
+```
+
+### Application Cannot Access the Database
+
+Check the `.env` database settings and confirm that the runtime database account can access the project database.
+
+After changing `.env`, clear the configuration cache:
+
+```powershell
+php artisan config:clear
+```
+
+## Repository
+
+**GitHub:** https://github.com/Nadine-hue/dwcc-space-pass
+
+## Project Information
+
+| Information | Details |
+|---|---|
+| Project Name | DWCC Space Pass |
+| Institution | Divine Word College of Calapan |
+| Framework | Laravel 13 |
+| Backend | PHP |
+| Frontend | Blade, JavaScript, Tailwind CSS, Vite |
+| Database | MySQL |
+| Development Environment | Laragon |
