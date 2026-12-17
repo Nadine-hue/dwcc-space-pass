@@ -12,7 +12,7 @@ Start with analysis only. Inspect the whole existing target Laravel repository, 
 
 After approval, follow `reference/developer-handoff/33_IMPLEMENTATION_ROADMAP.md` phase by phase. All database entities, fields, constraints, and migrations remain provisional until the updated ERD/schema is reviewed. Reuse approved target structures and obtain the required database approval before implementing the schema.
 
-## Laravel prerequisites and agent setup
+## Laravel prerequisites
 
 Verify that PHP and Composer are available with `php -v` and `composer -V`. If either is unavailable, identify the operating system and, subject to owner approval before installation, use the appropriate original setup command:
 
@@ -35,15 +35,6 @@ Linux:
 ```
 
 After installation, ask the user to restart their terminal. If a restarted shell is needed to continue, ask them to reopen the terminal and rerun their original prompt.
-
-Before application changes, install Laravel Boost from the application root after obtaining the required owner approval for implementation and installation:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces its bootstrap instructions with application-specific guidelines. Read the root `AGENTS.md` again after installation and continue using the generated guidelines together with the applicable Option A instructions in this file; preserve those instructions if the installer changes this file.
 
 ## Current business rules
 

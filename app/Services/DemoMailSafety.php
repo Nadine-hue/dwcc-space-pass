@@ -52,7 +52,7 @@ final class DemoMailSafety
     public static function guardMessage(MessageSending $event): void
     {
         $database = config('database.connections.mysql.database');
-        $authorized = getenv('DWCC_INSTITUTIONAL_DEMO', true) === '1';
+        $authorized = config('app.institutional_demo') === '1';
         $institutionalRecipient = false;
 
         foreach (array_merge($event->message->getTo(), $event->message->getCc(), $event->message->getBcc()) as $recipient) {
@@ -81,7 +81,7 @@ final class DemoMailSafety
     private static function verifyAuthorizedContext(): void
     {
         if (! app()->environment('local') || config('app.env') !== 'local'
-            || app()->configurationIsCached() || getenv('DWCC_INSTITUTIONAL_DEMO', true) !== '1'
+            || app()->configurationIsCached() || config('app.institutional_demo') !== '1'
             || ! self::isAllowedLocalApplicationUrl(config('app.url'))) {
             throw new LogicException('Demo mail requires local mode, an HTTP 127.0.0.1 application URL with a valid port, and explicit authorization.');
         }

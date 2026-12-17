@@ -27,6 +27,7 @@ return [
     */
 
     'env' => env('APP_ENV', 'production'),
+    'institutional_demo' => env('DWCC_INSTITUTIONAL_DEMO', '0'),
 
     /*
     |--------------------------------------------------------------------------
